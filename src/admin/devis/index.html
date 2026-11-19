@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- @include admin/head.html -->
+    <title>Demandes de devis · Espace d’édition IsoRideaux</title>
+    <script type="module" src="/admin/scripts/quotes-list.js"></script>
+  </head>
+  <body class="admin">
+    <!-- @include admin/header.html -->
+
+    <!--
+      Suivi des demandes de devis : indicateurs, filtres (mémorisés dans l'adresse),
+      liste et export CSV. Rempli par src/admin/scripts/quotes-list.js.
+    -->
+    <main class="admin-main" id="contenu">
+      <p class="notice" role="status" data-flash hidden></p>
+
+      <div class="page-head">
+        <div>
+          <h1>Demandes de devis</h1>
+          <p class="text-muted">Toutes les demandes reçues par le site ou saisies à la main : suivez chacune jusqu’à la signature.</p>
+        </div>
+        <div class="cluster">
+          <button class="btn" type="button" data-export disabled>Exporter (CSV)</button>
+          <a class="btn btn--primary" href="/admin/devis/nouvelle/">
+            <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-plus"></use></svg>
+            Nouvelle demande
+          </a>
+        </div>
+      </div>
+
+      <ul class="stats" role="list" data-quote-stats>
+        <li class="stat"><span class="stat__value" data-stat="new">–</span> <span class="stat__label">nouvelle(s), à traiter</span></li>
+        <li class="stat"><span class="stat__value" data-stat="due">–</span> <span class="stat__label">à relancer aujourd’hui</span></li>
+        <li class="stat"><span class="stat__value" data-stat="sentAmount">–</span> <span class="stat__label" data-stat-label="sent">devis envoyés en attente</span></li>
+        <li class="stat"><span class="stat__value" data-stat="conversionRate">–</span> <span class="stat__label">taux de transformation</span></li>
+        <li class="stat"><span class="stat__value" data-stat="wonThisYearAmount">–</span> <span class="stat__label">signé cette année (HT)</span></li>
+      </ul>
+
+      <section class="panel" aria-labelledby="demandes-titre">
+        <h2 id="demandes-titre" class="visually-hidden">Liste des demandes</h2>
+
+        <div class="quote-filters" data-filters>
+          <div class="chips" role="group" aria-label="Filtrer par statut" data-status-filter>
+            <button type="button" class="chip" data-status="open">Actives <span class="chip__count" data-chip-count="open"></span></button>
+            <button type="button" class="chip" data-status="due">À relancer <span class="chip__count" data-chip-count="due"></span></button>
+            <button type="button" class="chip" data-status="new">Nouvelles <span class="chip__count" data-chip-count="new"></span></button>
+            <button type="button" class="chip" data-status="in_progress">En préparation <span class="chip__count" data-chip-count="in_progress"></span></button>
+            <button type="button" class="chip" data-status="sent">Devis envoyés <span class="chip__count" data-chip-count="sent"></span></button>
+            <button type="button" class="chip" data-status="won">Gagnées <span class="chip__count" data-chip-count="won"></span></button>
+            <button type="button" class="chip" data-status="lost">Perdues <span class="chip__count" data-chip-count="lost"></span></button>
+            <button type="button" class="chip" data-status="all">Toutes <span class="chip__count" data-chip-count="all"></span></button>
+          </div>
+
+          <div class="quote-filters__row">
+            <label class="quote-filters__search">
+              <span class="visually-hidden">Rechercher</span>
+              <input class="input" type="search" placeholder="Rechercher : nom, société, e-mail, code postal, référence…" data-filter="q" />
+            </label>
+            <label>
+              <span class="visually-hidden">Profil</span>
+              <select class="input" data-filter="profil">
+                <option value="">Tous les profils</option>
+                <option value="pro">Professionnel</option>
+                <option value="particulier">Particulier</option>
+              </select>
+            </label>
+            <label>
+              <span class="visually-hidden">Produit</span>
+              <select class="input" data-filter="produit" data-product-options>
+                <option value="">Tous les produits</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p class="text-muted" data-quotes-loading>Chargement des demandes…</p>
+        <div class="notice notice--error" role="alert" data-quotes-error hidden></div>
+        <p class="quote-count text-muted" role="status" data-quotes-count hidden></p>
+        <p class="empty" data-quotes-empty hidden>Aucune demande ne correspond à ces filtres.</p>
+
+        <div class="table-scroll" data-quotes-table hidden>
+          <table class="quotes-table">
+            <thead>
+              <tr>
+                <th scope="col">Client</th>
+                <th scope="col">Produit</th>
+                <th scope="col">Reçue</th>
+                <th scope="col">Statut</th>
+                <th scope="col">Montant HT</th>
+                <th scope="col">Relance</th>
+              </tr>
+            </thead>
+            <tbody data-quotes-body></tbody>
+          </table>
+        </div>
+        <button class="btn btn--block" type="button" data-show-more hidden>Afficher plus de demandes</button>
+      </section>
+
+      <details class="panel tips">
+        <summary><h2>Bien suivre ses demandes de devis</h2></summary>
+        <ol>
+          <li><strong>Répondre vite</strong> : une demande traitée dans la journée se transforme bien plus souvent. Passez-la « En préparation » dès que vous la prenez en main.</li>
+          <li><strong>Noter le montant</strong> du devis envoyé : le tableau de bord calcule le chiffre d’affaires en attente et signé.</li>
+          <li><strong>Relancer</strong> : une relance est programmée automatiquement 7 jours après l’envoi du devis. Les demandes à relancer remontent en tête des demandes actives.</li>
+          <li><strong>Clôturer</strong> chaque demande (gagnée ou perdue) avec une note sur la raison : prix, délai, concurrence… utile pour les prochaines.</li>
+          <li><strong>Données personnelles</strong> : supprimez les demandes sans suite après 3 ans, ou dès qu’un client le demande (bouton « Supprimer » de la fiche).</li>
+        </ol>
+      </details>
+    </main>
+  </body>
+</html>

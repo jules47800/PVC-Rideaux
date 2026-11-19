@@ -28,7 +28,9 @@ export async function request(url, { method = 'GET', body, redirectOnAuthError =
   }
 
   const data = await response.json().catch(() => ({}));
-  if ((response.status === 401 || response.status === 503) && redirectOnAuthError) {
+  // 503 + setup : espace d'édition non configuré (une base injoignable renvoie aussi 503).
+  const authError = response.status === 401 || (response.status === 503 && data.setup);
+  if (authError && redirectOnAuthError) {
     const back = encodeURIComponent(window.location.pathname + window.location.search);
     window.location.assign(`${LOGIN_PAGE}?retour=${back}`);
     return new Promise(() => {}); // la page change : rien d'autre à faire
@@ -60,3 +62,28 @@ export async function uploadImage(blob, name) {
   });
   return request('/api/admin/upload', { method: 'POST', body: { name, data } });
 }
+
+/* --------------------------------------------------------------------------
+   Demandes de devis
+   -------------------------------------------------------------------------- */
+
+/** Toutes les demandes : { quotes, users }. */
+export const fetchQuotes = () => request('/api/admin/quotes');
+
+/** Une demande et son historique : { quote, events, users }. */
+export const fetchQuote = (id) => request(`/api/admin/quotes?id=${encodeURIComponent(id)}`);
+
+/** Nombre de nouvelles demandes (badge du menu ; sans redirection en cas d'erreur). */
+export const fetchNewQuotesCount = () =>
+  request('/api/admin/quotes?count=new', { redirectOnAuthError: false }).then((data) => data.count);
+
+/** Saisie manuelle : { quote }. */
+export const createQuote = (quote) =>
+  request('/api/admin/quotes', { method: 'POST', body: { quote } });
+
+/** Suivi (statut, montant, relance, note…) : { quote, events }. */
+export const updateQuote = (id, changes) =>
+  request(`/api/admin/quotes?id=${encodeURIComponent(id)}`, { method: 'PATCH', body: changes });
+
+export const deleteQuote = (id) =>
+  request(`/api/admin/quotes?id=${encodeURIComponent(id)}`, { method: 'DELETE' });

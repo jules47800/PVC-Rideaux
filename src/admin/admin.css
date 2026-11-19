@@ -1798,6 +1798,576 @@ textarea.input {
 }
 
 /* --------------------------------------------------------------------------
+   Demandes de devis
+   -------------------------------------------------------------------------- */
+
+/* Menu : nombre de nouvelles demandes ; rubrique active sur ses sous-pages */
+.nav-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding-inline: 0.35rem;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  color: #fff;
+  background: var(--red);
+  border-radius: 999px;
+}
+
+.admin-nav a[href='/admin/devis/'][aria-current] {
+  color: var(--navy);
+  background: var(--blue-soft);
+}
+
+.admin-main--narrow {
+  max-width: 52rem;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 650;
+  color: var(--text);
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .back-link:hover {
+    color: var(--blue);
+  }
+}
+
+/* Statuts */
+.badge--quote-new {
+  color: #fff;
+  background: var(--blue);
+}
+
+.badge--quote-in_progress {
+  color: var(--navy);
+  background: var(--blue-soft);
+}
+
+.badge--quote-sent {
+  color: var(--orange);
+  background: var(--orange-soft);
+}
+
+.badge--quote-won {
+  color: var(--green);
+  background: var(--green-soft);
+}
+
+.badge--quote-lost {
+  color: var(--muted);
+  background: var(--background);
+  border: 1px solid var(--line);
+}
+
+/* Filtres */
+.quote-filters {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+  padding: 0.3rem 0.8rem;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 650;
+  color: var(--text);
+  background: var(--background);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.chip[aria-pressed='true'] {
+  color: #fff;
+  background: var(--navy);
+  border-color: var(--navy);
+}
+
+.chip__count {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+
+.chip__count:empty {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chip:not([aria-pressed='true']):hover {
+    border-color: var(--blue);
+    background: var(--blue-softer);
+  }
+}
+
+.quote-filters__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+@media (min-width: 48rem) {
+  .quote-filters__row {
+    grid-template-columns: minmax(0, 1fr) 12rem 15rem;
+  }
+}
+
+.quote-count {
+  font-size: 0.8125rem;
+}
+
+/* Liste */
+.quotes-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.quotes-table th {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+
+.quotes-table td {
+  padding: 0.75rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.quotes-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.quotes-table tr.is-due td:first-child {
+  box-shadow: inset 3px 0 0 var(--red);
+}
+
+/* Toute la ligne est cliquable : le lien du nom s'étend sur la ligne */
+.quotes-table tbody tr {
+  position: relative;
+}
+
+.quotes-table__title {
+  display: block;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.quotes-table__title::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.quotes-table__meta {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.quotes-table__amount,
+.quotes-table__date,
+.quotes-table__follow-up {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.quotes-table__follow-up.is-due {
+  font-weight: 700;
+  color: var(--red);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .quotes-table tbody tr:hover {
+    background: var(--blue-softer);
+  }
+
+  .quotes-table tbody tr:hover .quotes-table__title {
+    color: var(--blue);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .quotes-table thead {
+    display: none;
+  }
+
+  .quotes-table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.35rem 1rem;
+    padding: 0.85rem 0.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .quotes-table td {
+    padding: 0;
+    border: 0;
+  }
+
+  .quotes-table tr.is-due td:first-child {
+    box-shadow: none;
+  }
+
+  .quotes-table tr.is-due {
+    box-shadow: inset 3px 0 0 var(--red);
+    padding-left: 0.75rem;
+  }
+
+  .quotes-table__client {
+    grid-column: 1;
+  }
+
+  .quotes-table__status {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+  }
+
+  .quotes-table__product,
+  .quotes-table__date {
+    font-size: 0.875rem;
+  }
+
+  /* Cellules sans valeur (« — ») masquées */
+  .quotes-table td.is-empty {
+    display: none;
+  }
+}
+
+/* Fiche */
+.quote > * + * {
+  margin-top: 1.5rem;
+}
+
+.quote-head__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.quote-head__ref {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.quote-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.quote-layout__main,
+.quote-layout__side {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+@media (min-width: 64rem) {
+  .quote-layout {
+    grid-template-columns: minmax(0, 1fr) 21rem;
+  }
+
+  .quote-layout__side {
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: 0.85rem 1.5rem;
+}
+
+.details dt {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.details dd {
+  margin: 0.1rem 0 0;
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.quote-message {
+  margin-top: 0.5rem;
+  padding: 0.85rem 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--background);
+  border-radius: var(--radius);
+}
+
+.contact-edit summary {
+  font-weight: 650;
+  color: var(--blue);
+  cursor: pointer;
+}
+
+.contact-edit__form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.contact-edit__form .field + .field {
+  margin-top: 0;
+}
+
+.contact-edit__form .cluster,
+.contact-edit__form .field-error {
+  grid-column: 1 / -1;
+}
+
+/* Suivi */
+.follow-form > * + * {
+  margin-top: 1rem;
+}
+
+.status-options {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.status-options legend {
+  margin-bottom: 0.35rem;
+  padding: 0;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.status-options > div {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.status-option {
+  position: relative;
+  cursor: pointer;
+}
+
+.status-option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.status-option span {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  font-weight: 650;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.status-option span::before {
+  content: '';
+  width: 0.65rem;
+  height: 0.65rem;
+  flex-shrink: 0;
+  background: var(--status-color, var(--muted));
+  border-radius: 999px;
+}
+
+.status-option--new {
+  --status-color: var(--blue);
+}
+
+.status-option--in_progress {
+  --status-color: var(--navy);
+}
+
+.status-option--sent {
+  --status-color: var(--orange);
+}
+
+.status-option--won {
+  --status-color: var(--green);
+}
+
+.status-option--lost {
+  --status-color: var(--line-strong);
+}
+
+.status-option input:checked + span {
+  color: var(--ink);
+  background: var(--blue-softer);
+  border-color: var(--blue);
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+
+.status-option input:focus-visible + span {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .status-option:hover span {
+    border-color: var(--line-strong);
+  }
+}
+
+.quick-dates {
+  gap: 0.25rem;
+}
+
+.quick-dates .btn {
+  min-height: 1.875rem;
+  padding-inline: 0.5rem;
+}
+
+.follow-form__status {
+  min-height: 1.4em;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--muted);
+}
+
+.panel--danger h2 {
+  color: var(--red);
+}
+
+.panel--danger p {
+  font-size: 0.875rem;
+}
+
+/* Notes et historique */
+.note-form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.timeline {
+  display: grid;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline__item {
+  position: relative;
+  padding: 0 0 1rem 1.5rem;
+}
+
+.timeline__item::before {
+  content: '';
+  position: absolute;
+  top: 0.45rem;
+  left: 0.2rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--line-strong);
+  border-radius: 999px;
+}
+
+.timeline__item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 1.15rem;
+  bottom: 0.1rem;
+  left: 0.43rem;
+  width: 1px;
+  background: var(--line);
+}
+
+.timeline__item--note::before {
+  background: var(--blue);
+}
+
+.timeline__item--status::before {
+  background: var(--navy);
+}
+
+.timeline__item--notification::before {
+  background: var(--red);
+}
+
+.timeline__body strong {
+  color: var(--ink);
+}
+
+.timeline__note {
+  padding: 0.6rem 0.85rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  background: var(--blue-softer);
+  border-radius: var(--radius);
+}
+
+.timeline__warning {
+  font-weight: 600;
+  color: var(--red);
+}
+
+.timeline__meta {
+  margin-top: 0.15rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+/* Saisie manuelle */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem 1.25rem;
+}
+
+.form-grid .field + .field {
+  margin-top: 0;
+}
+
+.form-grid__full {
+  grid-column: 1 / -1;
+}
+
+/* --------------------------------------------------------------------------
    Mouvement réduit
    -------------------------------------------------------------------------- */
 

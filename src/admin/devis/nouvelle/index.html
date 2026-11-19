@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- @include admin/head.html -->
+    <title>Nouvelle demande de devis · Espace d’édition IsoRideaux</title>
+    <script type="module" src="/admin/scripts/quote-new.js"></script>
+  </head>
+  <body class="admin">
+    <!-- @include admin/header.html -->
+
+    <!-- Saisie d'une demande reçue hors du site (src/admin/scripts/quote-new.js). -->
+    <main class="admin-main admin-main--narrow" id="contenu">
+      <a class="back-link" href="/admin/devis/">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-arrow-left"></use></svg>
+        <span>Demandes de devis</span>
+      </a>
+
+      <div class="page-head">
+        <div>
+          <h1>Nouvelle demande de devis</h1>
+          <p class="text-muted">Pour une demande reçue par téléphone, par e-mail ou sur un salon : elle rejoint la liste et se suit comme celles du site.</p>
+        </div>
+      </div>
+
+      <form class="panel" data-new-quote-form novalidate>
+        <div class="notice notice--error" role="alert" data-form-error hidden></div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="quote-source">Reçue par</label>
+            <select class="input" id="quote-source" name="source" required data-source-options></select>
+          </div>
+          <div class="field">
+            <label for="quote-profile">Profil</label>
+            <select class="input" id="quote-profile" name="profile">
+              <option value="">Non précisé</option>
+              <option value="pro">Professionnel</option>
+              <option value="particulier">Particulier</option>
+            </select>
+          </div>
+          <div class="field form-grid__full">
+            <label for="quote-product">Produit</label>
+            <select class="input" id="quote-product" name="product" data-product-options>
+              <option value="">Non précisé</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="quote-name">Nom <span aria-hidden="true">*</span></label>
+            <input class="input" id="quote-name" name="name" autocomplete="off" required maxlength="200" />
+            <p class="field-error" data-error-for="name" hidden></p>
+          </div>
+          <div class="field">
+            <label for="quote-company">Société</label>
+            <input class="input" id="quote-company" name="company" autocomplete="off" maxlength="200" />
+          </div>
+          <div class="field">
+            <label for="quote-email">E-mail</label>
+            <input class="input" id="quote-email" name="email" type="email" autocomplete="off" maxlength="200" />
+            <p class="field-error" data-error-for="email" hidden></p>
+          </div>
+          <div class="field">
+            <label for="quote-phone">Téléphone</label>
+            <input class="input" id="quote-phone" name="phone" type="tel" autocomplete="off" maxlength="30" />
+            <p class="field-error" data-error-for="phone" hidden></p>
+          </div>
+          <div class="field">
+            <label for="quote-postal">Code postal</label>
+            <input class="input" id="quote-postal" name="postalCode" inputmode="numeric" autocomplete="off" maxlength="5" />
+            <p class="field-error" data-error-for="postalCode" hidden></p>
+          </div>
+
+          <div class="field form-grid__full">
+            <label for="quote-message">Besoin du client</label>
+            <textarea class="input" id="quote-message" name="message" rows="6" maxlength="3000" placeholder="Dimensions, matière, quantité, délai souhaité…"></textarea>
+          </div>
+        </div>
+
+        <p class="field-hint">* Obligatoire, avec au moins un e-mail ou un téléphone.</p>
+        <div class="cluster">
+          <button class="btn btn--primary" type="submit" data-submit>Enregistrer la demande</button>
+          <a class="btn btn--ghost" href="/admin/devis/">Annuler</a>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>

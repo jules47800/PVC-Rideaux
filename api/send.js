@@ -7,6 +7,10 @@
  *   vers la page de remerciement (envoi classique, sans JavaScript).
  * - Protections : champ piège, délai minimal de remplissage, limitation par IP,
  *   liste blanche des champs et des valeurs (lib/forms.js).
+ * - Les demandes de devis sont aussi enregistrées pour leur suivi dans l'espace
+ *   d'édition (lib/quotes/store.js) ; l'e-mail indique leur référence. Une demande
+ *   enregistrée n'est jamais perdue : si l'e-mail échoue, le visiteur reçoit
+ *   quand même une confirmation et l'échec est noté dans l'historique de la demande.
  */
 import {
   FIELD_LABELS,
@@ -19,6 +23,8 @@ import {
 import { clientIp, createRateLimiter, json, redirect } from '../lib/http.js';
 import { sendMail } from '../lib/mailer.js';
 import { escapeHtml } from '../lib/blog/model.js';
+import { quoteFromSiteForm } from '../lib/quotes/model.js';
+import { createQuoteStore } from '../lib/quotes/store.js';
 import site from '../site.config.js';
 
 const SUCCESS_URL = '/merci/';
@@ -89,11 +95,22 @@ export async function POST(request) {
     });
   }
 
+  const store = formType === 'devis' ? createQuoteStore() : null;
+  const quote = store ? await recordQuote(store, data) : null;
+
   try {
-    const { subject, text } = composeEmail(data, formType, site.name);
+    const { subject, text } = composeEmail(data, formType, site.name, {
+      reference: quote?.reference,
+      followUpUrl: quote && `${new URL(request.url).origin}/admin/devis/demande/?id=${quote.id}`,
+    });
     await sendMail({ subject, text, replyTo: data.email, fromName: site.name });
   } catch (error) {
     console.error('[formulaire] Envoi impossible :', error);
+    if (quote) {
+      // La demande est enregistrée : l'équipe la verra dans l'espace d'édition.
+      await store.addEvent(quote.id, { kind: 'notification', data: { ok: false } }).catch(() => {});
+      return respond(request, { ok: true, formType });
+    }
     rateLimiter.reset(clientIp(request));
     return respond(request, {
       status: 500,
@@ -104,4 +121,14 @@ export async function POST(request) {
   }
 
   return respond(request, { ok: true, formType });
+}
+
+/** Enregistre la demande de devis ; null si la base est indisponible (l'e-mail suffit alors). */
+async function recordQuote(store, data) {
+  try {
+    return await store.create(quoteFromSiteForm(data));
+  } catch (error) {
+    console.error('[formulaire] Enregistrement de la demande impossible :', error);
+    return null;
+  }
 }

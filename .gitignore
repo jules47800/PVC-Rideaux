@@ -7,6 +7,9 @@ dist/
 .env.*
 !.env.example
 
+# Demandes de devis enregistrées en local (npm run dev, lib/quotes/store.js)
+.data/
+
 # Éditeurs / OS
 .DS_Store
 Thumbs.db

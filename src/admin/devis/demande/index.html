@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- @include admin/head.html -->
+    <title>Demande de devis · Espace d’édition IsoRideaux</title>
+    <script type="module" src="/admin/scripts/quote-detail.js"></script>
+  </head>
+  <body class="admin">
+    <!-- @include admin/header.html -->
+
+    <!--
+      Fiche d'une demande de devis (/admin/devis/demande/?id=42) : configuration
+      demandée, coordonnées, suivi (statut, montant, relance, personne), notes et
+      historique. Remplie par src/admin/scripts/quote-detail.js.
+    -->
+    <main class="admin-main" id="contenu">
+      <a class="back-link" href="/admin/devis/" data-back>
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-arrow-left"></use></svg>
+        <span>Demandes de devis</span>
+      </a>
+
+      <p class="notice" role="status" data-flash hidden></p>
+      <p class="text-muted" data-quote-loading>Chargement de la demande…</p>
+      <div class="notice notice--error" role="alert" data-quote-error hidden></div>
+
+      <div class="quote" data-quote hidden>
+        <div class="page-head">
+          <div>
+            <p class="quote-head__meta"><span class="quote-head__ref" data-ref></span> <span data-status-badge></span></p>
+            <h1 data-name data-no-i18n></h1>
+            <p class="text-muted" data-received></p>
+          </div>
+          <div class="cluster">
+            <button class="btn btn--primary" type="button" data-take hidden>Prendre en charge</button>
+            <a class="btn" href="#" data-mail hidden>
+              <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-mail"></use></svg>
+              Répondre par e-mail
+            </a>
+            <a class="btn" href="#" data-call hidden>
+              <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-phone"></use></svg>
+              Appeler
+            </a>
+          </div>
+        </div>
+
+        <div class="quote-layout">
+          <div class="quote-layout__main">
+            <section class="panel" aria-labelledby="demande-titre">
+              <h2 id="demande-titre">La demande</h2>
+              <dl class="details" data-request></dl>
+              <div data-message-block>
+                <h3>Message du client</h3>
+                <p class="quote-message" data-message data-no-i18n></p>
+              </div>
+            </section>
+
+            <section class="panel" aria-labelledby="coordonnees-titre">
+              <h2 id="coordonnees-titre">Coordonnées</h2>
+              <dl class="details" data-contact></dl>
+              <details class="contact-edit" data-contact-edit>
+                <summary>Corriger les coordonnées</summary>
+                <form class="contact-edit__form" data-contact-form novalidate>
+                  <div class="field">
+                    <label for="contact-name">Nom</label>
+                    <input class="input" id="contact-name" name="name" autocomplete="off" required maxlength="200" />
+                  </div>
+                  <div class="field">
+                    <label for="contact-company">Société</label>
+                    <input class="input" id="contact-company" name="company" autocomplete="off" maxlength="200" />
+                  </div>
+                  <div class="field">
+                    <label for="contact-email">E-mail</label>
+                    <input class="input" id="contact-email" name="email" type="email" autocomplete="off" maxlength="200" />
+                  </div>
+                  <div class="field">
+                    <label for="contact-phone">Téléphone</label>
+                    <input class="input" id="contact-phone" name="phone" type="tel" autocomplete="off" maxlength="30" />
+                  </div>
+                  <div class="field">
+                    <label for="contact-postal">Code postal</label>
+                    <input class="input" id="contact-postal" name="postalCode" inputmode="numeric" autocomplete="off" maxlength="5" />
+                  </div>
+                  <div class="cluster">
+                    <button class="btn btn--primary btn--small" type="submit">Enregistrer les coordonnées</button>
+                  </div>
+                  <p class="field-error" role="alert" data-contact-error hidden></p>
+                </form>
+              </details>
+            </section>
+
+            <section class="panel" aria-labelledby="historique-titre">
+              <h2 id="historique-titre">Notes et historique</h2>
+              <form class="note-form" data-note-form novalidate>
+                <label class="visually-hidden" for="note-text">Ajouter une note</label>
+                <textarea class="input" id="note-text" name="note" rows="3" maxlength="3000" placeholder="Ajouter une note : appel, échange, raison d’un refus…" required></textarea>
+                <div class="cluster">
+                  <button class="btn btn--small" type="submit">Ajouter la note</button>
+                  <p class="field-error" role="alert" data-note-error hidden></p>
+                </div>
+              </form>
+              <ol class="timeline" role="list" data-timeline></ol>
+            </section>
+          </div>
+
+          <aside class="quote-layout__side">
+            <form class="panel follow-form" data-follow-form novalidate aria-labelledby="suivi-titre">
+              <h2 id="suivi-titre">Suivi</h2>
+
+              <fieldset class="status-options">
+                <legend>Statut</legend>
+                <div data-status-options></div>
+              </fieldset>
+
+              <div class="field">
+                <label for="follow-amount">Montant du devis (HT, €)</label>
+                <input class="input" id="follow-amount" name="amount" inputmode="decimal" autocomplete="off" placeholder="ex. 1 250,00" />
+                <p class="field-error" data-error-for="amount" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="follow-date">Date de relance</label>
+                <input class="input" id="follow-date" name="followUpOn" type="date" />
+                <div class="cluster quick-dates" role="group" aria-label="Relance rapide">
+                  <button class="btn btn--small btn--ghost" type="button" data-in-days="3">Dans 3 jours</button>
+                  <button class="btn btn--small btn--ghost" type="button" data-in-days="7">Dans 7 jours</button>
+                  <button class="btn btn--small btn--ghost" type="button" data-in-days="">Aucune</button>
+                </div>
+                <p class="field-error" data-error-for="followUpOn" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="follow-assignee">Suivie par</label>
+                <select class="input" id="follow-assignee" name="assignee" data-assignee-options>
+                  <option value="">Personne</option>
+                </select>
+              </div>
+
+              <button class="btn btn--primary btn--block" type="submit" data-follow-save>Enregistrer le suivi</button>
+              <p class="follow-form__status" role="status" data-follow-status></p>
+            </form>
+
+            <section class="panel panel--danger" aria-labelledby="suppression-titre">
+              <h2 id="suppression-titre">Supprimer la demande</h2>
+              <p class="text-muted">Suppression définitive de la demande et de son historique, par exemple à la demande du client (RGPD). Pour une demande sans suite, préférez le statut « Perdue ».</p>
+              <button class="btn btn--danger btn--small" type="button" data-delete>Supprimer définitivement</button>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

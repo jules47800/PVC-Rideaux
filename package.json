@@ -11,7 +11,8 @@
     "seo": "node tools/seo-audit.mjs",
     "admin:password": "node tools/admin-password.mjs",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test": "node --test \"tests/**/*.test.js\""
   },
   "engines": {
     "node": ">=20.19"
@@ -20,7 +21,8 @@
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource-variable/montserrat": "^5.3.0",
     "markdown-it": "^14.3.3",
-    "nodemailer": "^10.1.2"
+    "nodemailer": "^10.1.2",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
     "prettier": "^3.9.10",

@@ -29,11 +29,12 @@ référencement est détaillée dans [`docs/recommandations-seo.md`](docs/recomm
 9. [Formulaires (contact & devis)](#formulaires-contact--devis)
 10. [Blog](#blog)
 11. [Espace d'édition](#espace-dédition)
-12. [Hébergement sur Vercel](#hébergement-sur-vercel)
-13. [Redirections depuis l'ancien site](#redirections-depuis-lancien-site)
-14. [SEO, performance, accessibilité](#seo-performance-accessibilité)
-15. [Design system & animations](#design-system--animations)
-16. [Points à valider avec la cliente](#points-à-valider-avec-la-cliente)
+12. [Suivi des demandes de devis](#suivi-des-demandes-de-devis)
+13. [Hébergement sur Vercel](#hébergement-sur-vercel)
+14. [Redirections depuis l'ancien site](#redirections-depuis-lancien-site)
+15. [SEO, performance, accessibilité](#seo-performance-accessibilité)
+16. [Design system & animations](#design-system--animations)
+17. [Points à valider avec la cliente](#points-à-valider-avec-la-cliente)
 
 ---
 
@@ -125,13 +126,15 @@ alors les questions déjà connues.
 ├── content/
 │   └── articles/*.json       # ★ Articles du blog (un fichier par article, nom = adresse)
 ├── api/                      # Fonctions Vercel (une URL par fichier)
-│   ├── send.js               # Formulaires → e-mail (SMTP)
-│   ├── admin/                # Espace d'édition : session, login, logout, articles, upload
+│   ├── send.js               # Formulaires → e-mail (SMTP) + enregistrement des demandes de devis
+│   ├── admin/                # Espace d'édition : session, login, logout, articles, upload,
+│   │                         # quotes.js (suivi des demandes de devis)
 │   └── cron/publish.js       # Mise en ligne quotidienne des articles programmés
 ├── lib/                      # Code partagé (fonctions, build, navigateur)
 │   ├── blog/                 # Modèle d'article, Markdown, gabarits et génération du blog,
 │   │                         # vérification SEO (seo-checker.js), idées d'articles (ideas.js)
 │   ├── admin/                # Authentification, stockage (GitHub ou fichiers locaux), articles
+│   ├── quotes/               # Demandes de devis : modèle (statuts, suivi, CSV), stockage PostgreSQL
 │   ├── forms.js, mailer.js   # Validation des formulaires, envoi SMTP
 │   └── http.js               # Réponses JSON, limitation de fréquence
 ├── vite-plugins/
@@ -144,6 +147,7 @@ alors les questions déjà connues.
 │   ├── seo-audit.mjs         # Audit SEO (npm run seo)
 │   ├── admin-password.mjs    # Empreinte d'un mot de passe (npm run admin:password)
 │   └── vercel-ignore-build.mjs  # Saute les déploiements inutiles (brouillons, images)
+├── tests/                    # Tests automatiques (npm test) : demandes de devis
 ├── docs/
 │   └── recommandations-seo.md  # ★ Audit, plan d'action SEO, check-list des articles
 ├── public/                   # Copié tel quel à la racine du site
@@ -152,7 +156,8 @@ alors les questions déjà connues.
 │   ├── icons.svg, favicons, og-image.jpg, logo-isorideaux.png, site.webmanifest
 └── src/                      # Racine Vite : 1 fichier .html = 1 page
     ├── index.html, professionnels/…, particuliers/, devis/, contact/ …
-    ├── admin/                # Espace d'édition : pages, styles et scripts (éditeur par blocs)
+    ├── admin/                # Espace d'édition : pages, styles et scripts (éditeur par blocs,
+    │                         # devis/ : suivi des demandes de devis)
     ├── blog/                 # GÉNÉRÉ depuis content/ (non versionné)
     ├── partials/             # Fragments partagés (blog/ : généré, non versionné)
     ├── assets/               # Images (WebP optimisés), logos partenaires
@@ -291,8 +296,15 @@ Sans JavaScript, toutes les étapes s'affichent l'une sous l'autre et la demande
 
 ```
 navigateur ──(fetch)──▶ /api/send (api/send.js) ──SMTP──▶ boîte de réception (MAIL_TO)
-            ◀── { ok: true } ── redirection JS vers /merci/
+            ◀── { ok: true } ── redirection JS vers /merci/      │
+                                                                 └─(devis)─▶ base PostgreSQL → /admin/devis/
 ```
+
+Les demandes de **devis** sont aussi enregistrées pour leur suivi (voir
+[Suivi des demandes de devis](#suivi-des-demandes-de-devis)) : l'e-mail indique leur référence (`DV-00042`)
+et un lien vers leur fiche. Si l'e-mail échoue alors que la demande est enregistrée, le visiteur reçoit quand
+même sa confirmation et l'échec apparaît dans l'historique de la demande ; si la base est injoignable,
+l'e-mail part comme avant. Les messages de **contact** ne sont pas enregistrés.
 
 - **Amélioration progressive** : sans JavaScript, le formulaire est posté normalement et la fonction redirige
   vers `/merci/` (ou affiche une page d'erreur listant les champs à corriger).
@@ -408,6 +420,52 @@ ligne). Le jeton GitHub ne quitte jamais les fonctions serveur.
 
 ---
 
+## Suivi des demandes de devis
+
+Adresse : **`/admin/devis/`** (lien « Demandes de devis » du menu, avec le nombre de nouvelles demandes).
+
+### Fonctionnalités
+
+- **Tableau de bord** : nouvelles demandes à traiter, relances du jour, montant des devis envoyés en
+  attente, taux de transformation (gagnées / décidées), chiffre d'affaires signé dans l'année.
+- **Liste** filtrable par statut (actives, à relancer, nouvelles, en préparation, devis envoyés, gagnées,
+  perdues), profil et produit, avec recherche (nom, société, e-mail, téléphone, code postal, référence,
+  message). Les filtres sont gardés dans l'adresse ; les demandes à relancer remontent en tête.
+- **Fiche** : configuration demandée (libellés lisibles), message, coordonnées (corrigeables), boutons
+  **Répondre par e-mail** (objet et formule préremplis) et **Appeler**, **Prendre en charge** (passe la
+  demande « En préparation » à son nom).
+- **Suivi** : statut (Nouvelle → En préparation → Devis envoyé → Gagnée / Perdue), montant HT du devis, date
+  de relance (programmée automatiquement à J+7 au passage « Devis envoyé »), personne qui suit la demande
+  (comptes de `ADMIN_USERS`).
+- **Notes et historique** : chaque changement est consigné avec son auteur et sa date.
+- **Saisie manuelle** (`/admin/devis/nouvelle/`) d'une demande reçue par téléphone, e-mail ou sur un salon.
+- **Export CSV** de la liste filtrée (séparateur `;` et encodage pour Excel, formules neutralisées).
+- **Suppression définitive** d'une demande et de son historique (droit à l'effacement, RGPD).
+
+### Stockage
+
+Le dépôt GitHub étant **public**, les demandes (données personnelles) sont stockées dans une base
+**PostgreSQL** hébergée sur un serveur VPS en France, jamais dans Git (`lib/quotes/store.js`) :
+
+- connexion **chiffrée (TLS)** avec le certificat du serveur épinglé (`DATABASE_CA_CERT`) : impossible
+  d'intercepter ou d'usurper la base ;
+- utilisateur dédié, sans droit d'administration, limité à sa base ; le super-utilisateur n'est accessible
+  que depuis le serveur lui-même ;
+- tables créées automatiquement au premier appel ; sauvegarde quotidienne sur le serveur (30 jours).
+
+Variables Vercel : `DATABASE_URL` et `DATABASE_CA_CERT` (valeurs fournies à part, jamais versionnées).
+Sans elles, le site fonctionne comme avant (e-mail seul) et la page de suivi affiche la marche à suivre.
+
+En local (`npm run dev`), sans `DATABASE_URL`, les demandes sont enregistrées dans `.data/devis.json` (non
+versionné) : on peut tout tester sans toucher à la base de production.
+
+### Tests
+
+`npm test` : modèle (statuts, montants, relances, CSV), stockage et parcours complet formulaire du site →
+espace d'édition (session, protection contre les requêtes d'un autre site, suppression).
+
+---
+
 ## Hébergement sur Vercel
 
 ### Mise en place (une fois)
@@ -422,6 +480,7 @@ ligne). Le jeton GitHub ne quitte jamais les fonctions serveur.
    | `MAIL_TO`, `MAIL_FROM`                             | Destinataire des demandes, expéditeur                 |
    | `ADMIN_USERS`, `ADMIN_SECRET`                      | Comptes de l'espace d'édition                         |
    | `GITHUB_CONTENT_TOKEN`                             | Enregistrement des articles dans le dépôt             |
+   | `DATABASE_URL`, `DATABASE_CA_CERT`                 | Base des demandes de devis (VPS, voir plus haut)      |
    | `DEPLOY_HOOK_URL`                                  | Settings → Git → Deploy Hooks (branche de production) |
    | `CRON_SECRET`                                      | Protège la tâche planifiée (valeur aléatoire)         |
 
@@ -436,7 +495,8 @@ ligne). Le jeton GitHub ne quitte jamais les fonctions serveur.
 - **Code** : chaque `git push` sur la branche de production déploie le site ; chaque branche ou pull request
   obtient une adresse d'aperçu (l'espace d'édition y enregistre sur cette branche).
 - **Articles** : publiés par la cliente depuis `/admin/`, sans intervention.
-- **Sauvegarde** : tout le contenu est dans Git (articles, images) ; rien d'autre à sauvegarder.
+- **Sauvegarde** : le contenu du site est dans Git (articles, images). Les demandes de devis sont dans la
+  base du VPS, sauvegardée chaque nuit sur le serveur ; une copie hors du serveur reste à prévoir.
 - **Offre** : l'offre Hobby (gratuite) est réservée à un usage non commercial ; un site d'entreprise relève de
   l'offre Pro (qui permet aussi des tâches planifiées plus fréquentes et des règles de pare-feu).
 
