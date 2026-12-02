@@ -158,7 +158,17 @@
   transition: transform 600ms var(--ease-out);
 }
 
-@media (min-width: 52rem) {
+/* Particuliers : les pictos sont en bas du visuel, le fondu reste discret */
+.space-card--particulier .space-card__media {
+  -webkit-mask-image: linear-gradient(180deg, #000 94%, transparent);
+  mask-image: linear-gradient(180deg, #000 94%, transparent);
+}
+
+/*
+ * Image à côté du texte seulement sur grand écran : en dessous, la colonne
+ * serait trop étroite pour un visuel 2:1 et il serait trop rogné.
+ */
+@media (min-width: 80rem) {
   .space-card {
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
     grid-template-areas: 'body media';
@@ -179,14 +189,22 @@
     grid-area: media;
     aspect-ratio: auto;
     /* Image à droite : fondu sur son bord gauche, côté texte */
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%);
-    mask-image: linear-gradient(90deg, transparent, #000 22%);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%);
+    mask-image: linear-gradient(90deg, transparent, #000 12%);
   }
 
+  /*
+   * Image à gauche : fondu court sur son bord droit, et image calée à droite,
+   * pour ne rien rogner des trois pictos (confort, protection, polyvalence)
+   * placés en bas à droite du visuel. On rogne plutôt le rideau, à gauche.
+   */
   .space-card--particulier .space-card__media {
-    /* Image à gauche : fondu sur son bord droit */
-    -webkit-mask-image: linear-gradient(270deg, transparent, #000 22%);
-    mask-image: linear-gradient(270deg, transparent, #000 22%);
+    -webkit-mask-image: linear-gradient(270deg, transparent, #000 5%);
+    mask-image: linear-gradient(270deg, transparent, #000 5%);
+  }
+
+  .space-card--particulier .space-card__media img {
+    object-position: right center;
   }
 
   .space-card__media img {
