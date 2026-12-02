@@ -55,6 +55,21 @@
   line-height: 1.25;
 }
 
+.funnel-header__help a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.funnel-header__help-icon {
+  display: inline-flex;
+}
+
+.funnel-header__mail {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-700);
+}
+
 .funnel-header__help small {
   font-size: 0.75rem;
   font-weight: 500;

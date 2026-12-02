@@ -166,13 +166,42 @@
   gap: var(--space-2);
 }
 
-/* Numéro en toutes lettres (bureau) ; l'icône seule prend le relais sur mobile */
-.site-header__tel {
+/*
+ * E-mail puis numéro en toutes lettres (bureau) ; l'icône téléphone seule
+ * prend le relais sur mobile.
+ */
+.site-header__contact {
   display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+  margin-right: var(--space-2);
+}
+
+.site-header__mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink-700);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-header__mail .icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  color: var(--blue-600);
+}
+
+.site-header__tel {
+  display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  margin-right: var(--space-2);
   font-family: var(--font-display);
+  line-height: 1.15;
   font-size: 1.25rem;
   font-weight: 750;
   color: var(--blue-800);
@@ -208,8 +237,15 @@
     display: none;
   }
 
-  .site-header__tel {
-    display: inline-flex;
+  .site-header__contact {
+    display: flex;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-header__mail:hover {
+    color: var(--blue-800);
+    text-decoration: underline;
   }
 }
 
@@ -227,8 +263,15 @@
     height: 3.25rem;
   }
 
-  .site-header__tel {
+  .site-header__contact {
     margin-right: 0;
+  }
+
+  .site-header__mail {
+    font-size: 0.8125rem;
+  }
+
+  .site-header__tel {
     font-size: 1.0625rem;
   }
 

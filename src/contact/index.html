@@ -117,7 +117,7 @@
               <div
                 class="form-alert form-alert--error"
                 data-form-alert
-                data-default-message="L’envoi n’a pas abouti. Réessayez dans un instant ou appelez-nous au {{ site.phone }}."
+                data-default-message="L’envoi n’a pas abouti. Réessayez dans un instant, écrivez-nous à {{ site.email }} ou appelez-nous au {{ site.phone }}."
                 role="alert"
                 tabindex="-1"
                 hidden
@@ -138,13 +138,13 @@
           <aside class="info-card">
             <h2>Nos coordonnées</h2>
             <ul class="contact-lines" role="list">
-              <li class="contact-lines__phone">
-                <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-phone"></use></svg></span>
-                <span><small>Téléphone</small><a href="tel:{{ site.phoneHref }}">{{ site.phone }}</a></span>
-              </li>
               <li>
                 <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-mail"></use></svg></span>
                 <span><small>E-mail</small><a href="mailto:{{ site.email }}">{{ site.email }}</a></span>
+              </li>
+              <li class="contact-lines__phone">
+                <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-phone"></use></svg></span>
+                <span><small>Téléphone</small><a href="tel:{{ site.phoneHref }}">{{ site.phone }}</a></span>
               </li>
             </ul>
             <hr />

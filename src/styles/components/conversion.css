@@ -74,6 +74,11 @@
   font-size: var(--text-sm);
 }
 
+/* E-mail puis téléphone, sur deux lignes rapprochées */
+.cta-band__call--tel {
+  margin-top: var(--space-1);
+}
+
 .cta-band__call a {
   font-weight: 650;
   color: inherit;
@@ -143,6 +148,11 @@
 
   .mobile-cta__quote {
     flex: 1;
+  }
+
+  /* E-mail : icône seule, pour laisser la place au bouton de devis */
+  .mobile-cta__mail {
+    padding-inline: 0.9rem;
   }
 }
 

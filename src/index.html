@@ -64,16 +64,27 @@
               Isolez vos ouvertures sans freiner le passage : rideaux fabriqués à vos dimensions, fixations inox, livrés
               prêts à poser.
             </p>
-            <ul class="hero-proof" role="list">
-              <li><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-truck"></use></svg></span>Livraison gratuite en France</li>
-              <li><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-shield"></use></svg></span>Garantie 2 ans</li>
-              <li><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-factory"></use></svg></span>Fabrication européenne</li>
-              <li><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-clock"></use></svg></span>Réponse sous {{ site.responseTime }}</li>
-            </ul>
-            <a class="hero-call" href="tel:{{ site.phoneHref }}">
-              <span class="hero-call__icon"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-phone"></use></svg></span>
-              <span><small>Un conseil, un devis ? Appelez-nous</small>{{ site.phone }}</span>
-            </a>
+            <!-- Bandeau d'arguments fourni par la cliente (chrono, garantie, livraison) -->
+            <img
+              class="hero-proof-banner"
+              src="/assets/photos/arguments-devis-garantie-livraison.webp"
+              srcset="/assets/photos/arguments-devis-garantie-livraison-800.webp 800w, /assets/photos/arguments-devis-garantie-livraison.webp 1264w"
+              sizes="(min-width: 60rem) 40rem, 100vw"
+              width="1264"
+              height="222"
+              alt="Devis instantané, garantie 2 ans, livraison gratuite en France"
+              fetchpriority="high"
+            />
+            <div class="hero-contact">
+              <a class="hero-mail" href="mailto:{{ site.email }}">
+                <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-mail"></use></svg>
+                {{ site.email }}
+              </a>
+              <a class="hero-call" href="tel:{{ site.phoneHref }}">
+                <span class="hero-call__icon"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-phone"></use></svg></span>
+                <span><small>Un conseil, un devis ? Appelez-nous</small>{{ site.phone }}</span>
+              </a>
+            </div>
           </div>
 
           <!-- @include quick-quote.html -->
@@ -82,45 +93,69 @@
             <h2 class="space-picker__label">Vous êtes…</h2>
             <div class="space-picker__grid">
               <a class="space-card" href="/professionnels/">
-                <div class="curtain" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-                <span class="space-card__chip">
-                  <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-building"></use></svg>
-                  Un professionnel
-                </span>
-                <h3 class="space-card__title">Entrepôts, industrie, froid &amp; soudure</h3>
-                <p class="space-card__text">
-                  Des solutions robustes pour vos quais, chambres froides, ateliers et zones de passage intensif.
-                </p>
-                <ul class="space-card__list" role="list">
-                  <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"></use></svg>Kits sur mesure, rouleaux et pièces détachées</li>
-                  <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"></use></svg>PVC standard, polaire, antistatique, soudure</li>
-                  <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"></use></svg>Devis détaillé (HT) sous {{ site.responseTime }}</li>
-                </ul>
-                <span class="space-card__cta">
-                  Accéder à l’espace professionnels
-                  <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-arrow-right"></use></svg>
-                </span>
+                <div class="space-card__media">
+                  <img
+                    src="/assets/photos/metiers-isorideaux-1280.webp"
+                    srcset="/assets/photos/metiers-isorideaux-800.webp 800w, /assets/photos/metiers-isorideaux-1280.webp 1280w"
+                    sizes="(min-width: 52rem) 50vw, 100vw"
+                    width="1280"
+                    height="640"
+                    alt=""
+                    loading="lazy"
+                  />
+                </div>
+                <div class="space-card__body">
+                  <span class="space-card__chip">
+                    <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-building"></use></svg>
+                    Un professionnel
+                  </span>
+                  <h3 class="space-card__title">Entrepôts, industrie, froid &amp; soudure</h3>
+                  <p class="space-card__text">
+                    Des solutions robustes pour vos quais, chambres froides, ateliers et zones de passage intensif.
+                  </p>
+                  <ul class="space-card__list" role="list">
+                    <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"></use></svg>Kits sur mesure, rouleaux et pièces détachées</li>
+                    <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"></use></svg>PVC standard, polaire, antistatique, soudure</li>
+                    <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"></use></svg>Devis détaillé (HT) sous {{ site.responseTime }}</li>
+                  </ul>
+                  <span class="space-card__cta">
+                    Accéder à l’espace professionnels
+                    <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-arrow-right"></use></svg>
+                  </span>
+                </div>
               </a>
 
               <a class="space-card space-card--particulier" href="/particuliers/">
-                <div class="curtain" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-                <span class="space-card__chip">
-                  <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-home"></use></svg>
-                  Un particulier
-                </span>
-                <h3 class="space-card__title">Garage, atelier, dépendances &amp; animaux</h3>
-                <p class="space-card__text">
-                  Gardez la chaleur l’hiver, les insectes dehors l’été, et passez librement, les bras chargés.
-                </p>
-                <ul class="space-card__list" role="list">
-                  <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"></use></svg>Rideau livré prêt à poser, visserie incluse</li>
-                  <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"></use></svg>Conseils pour bien mesurer et choisir</li>
-                  <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"></use></svg>Livraison gratuite à domicile</li>
-                </ul>
-                <span class="space-card__cta">
-                  Accéder à l’espace particuliers
-                  <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-arrow-right"></use></svg>
-                </span>
+                <div class="space-card__media">
+                  <img
+                    src="/assets/photos/famille-particuliers-rideaux-pvc.webp"
+                    srcset="/assets/photos/famille-particuliers-rideaux-pvc-800.webp 800w, /assets/photos/famille-particuliers-rideaux-pvc.webp 1600w"
+                    sizes="(min-width: 52rem) 50vw, 100vw"
+                    width="1600"
+                    height="800"
+                    alt=""
+                    loading="lazy"
+                  />
+                </div>
+                <div class="space-card__body">
+                  <span class="space-card__chip">
+                    <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-home"></use></svg>
+                    Un particulier
+                  </span>
+                  <h3 class="space-card__title">Garage, atelier, dépendances &amp; animaux</h3>
+                  <p class="space-card__text">
+                    Gardez la chaleur l’hiver, les insectes dehors l’été, et passez librement, les bras chargés.
+                  </p>
+                  <ul class="space-card__list" role="list">
+                    <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"></use></svg>Rideau livré prêt à poser, visserie incluse</li>
+                    <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"></use></svg>Conseils pour bien mesurer et choisir</li>
+                    <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"></use></svg>Livraison gratuite à domicile</li>
+                  </ul>
+                  <span class="space-card__cta">
+                    Accéder à l’espace particuliers
+                    <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-arrow-right"></use></svg>
+                  </span>
+                </div>
               </a>
             </div>
           </div>
@@ -293,20 +328,6 @@
       <!-- @include reviews.html -->
 
       <!-- @include blog/latest-posts.html -->
-
-      <!-- Visuel « métiers » fourni par la cliente, volontairement discret -->
-      <section class="section section--tight" aria-label="Ils travaillent avec nos rideaux PVC">
-        <div class="container">
-          <img
-            class="illustration illustration--small"
-            src="/assets/photos/metiers-isorideaux.webp"
-            width="640"
-            height="320"
-            alt="Infirmière, chef de chantier, soudeur, chauffeur et laborantine : « Nous travaillons plus efficacement, confortablement et en toute sécurité grâce aux rideaux PVC fournis par IsoRideaux »"
-            loading="lazy"
-          />
-        </div>
-      </section>
 
       <!-- @include cta-devis.html -->
     </main>
