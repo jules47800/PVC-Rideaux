@@ -294,6 +294,13 @@ Sans JavaScript, toutes les étapes s'affichent l'une sous l'autre et la demande
   `contact`) : c'est le déclencheur des conversions Google Ads à créer dans GTM. Rien n'est chargé en local.
   Les domaines Google (Tag Manager, Analytics, Ads) sont autorisés dans la CSP de `vercel.json` ; une balise
   « HTML personnalisé » dans GTM ne fonctionnera pas (scripts en ligne refusés), utiliser les modèles natifs.
+- **Consentement aux cookies** (`src/scripts/modules/consent.js`, styles `components/consent.css`) : bandeau
+  maison, sans service tiers, relié au Consent Mode v2. `public/gtm.js` refuse tout par défaut avant de charger
+  GTM (mode « avancé » : les balises Google n'envoient que des signaux sans cookie, utilisés pour modéliser les
+  conversions), puis applique le choix enregistré (`localStorage`, clé `isorideaux-consent`, 6 mois). Premier
+  niveau : « Accepter » mis en avant, lien « Continuer sans accepter » (moyen de refus admis par la CNIL),
+  « Personnaliser » (mesure d'audience / publicité, décochées par défaut). Chaque choix pousse l'événement
+  `consent_update`. Le lien « Gestion des cookies » du pied de page (`[data-consent-open]`) rouvre les réglages.
 
 ---
 
@@ -544,14 +551,14 @@ Les changements d'adresse d'articles faits dans l'espace d'édition sont gérés
   long sur les fichiers versionnés.
 - **RGPD** : le site lui-même ne pose aucun cookie (hors session de l'espace d'édition) et ne charge ni Google
   Fonts ni carte intégrée. Seul service tiers : Google Tag Manager (voir [Conversion](#conversion)). Les
-  balises publicitaires et de mesure qu'il déclenche posent des cookies soumis au consentement : un bandeau
-  de consentement (Consent Mode v2) est à mettre en place avant de les activer. Fonctions exécutées à Paris.
+  cookies de mesure et de publicité qu'il gère ne sont déposés qu'après accord dans le bandeau de
+  consentement (Consent Mode v2). Fonctions exécutées à Paris.
 - **Accessibilité** : navigation complète au clavier, lien d'évitement, menu mobile en `<dialog>` natif
   (piège à focus, touche Échap), FAQ en `<details>` natifs, contrastes AA, messages d'erreur reliés aux
   champs, préférences « mouvement réduit » respectées.
 - **En-têtes de sécurité** (`vercel.json`) : CSP stricte (`'self'` et les seuls domaines Google utiles à Tag
   Manager, Analytics et Ads ; aucun script en ligne), `X-Content-Type-Options`, `Referrer-Policy`,
-  `X-Frame-Options`, `Permissions-Policy`. Si un autre outil tiers est ajouté (bandeau de consentement, chat…),
+  `X-Frame-Options`, `Permissions-Policy`. Si un autre outil tiers est ajouté (chat, carte…),
   son domaine devra être autorisé dans la `Content-Security-Policy`.
 
 ---
@@ -602,8 +609,9 @@ Contenus repris du site actuel ou à confirmer avant la mise en ligne :
 - [ ] **Boîte e-mail d'envoi** (SMTP) pour les formulaires : celle du nom de domaine, ou un service d'envoi.
 - [ ] **Offre Vercel** : l'offre gratuite (Hobby) est réservée aux projets non commerciaux ; un site
       d'entreprise relève de l'offre Pro.
-- [ ] **Bandeau de consentement** : obligatoire (CNIL) avant d'activer dans Google Tag Manager des balises qui
-      posent des cookies (Google Ads, Analytics) ; brancher le Consent Mode v2 et autoriser son domaine dans la CSP.
+- [ ] **Balises dans Google Tag Manager** : activer la vérification du consentement intégrée (Consent Mode) sur
+      les balises Google Ads et Analytics, et relire avec la cliente le texte du bandeau et la section Cookies
+      des mentions légales.
 - [ ] **CGV** : lien vers le document Google existant, à remplacer idéalement par une page dédiée.
 - [ ] **Devis instantané / paiement en ligne** : l'ancien site calculait un prix et encaissait via PayPal.
       Le nouveau configurateur envoie une demande de devis ; un prix indicatif pourra s'afficher dans l'aperçu
