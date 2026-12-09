@@ -11,6 +11,8 @@ export default {
   // URL publique du site, sans slash final (sert aux balises canonical, au sitemap…).
   url: 'https://www.isorideaux.fr',
   locale: 'fr_FR',
+  // Conteneur Google Tag Manager (balises Google Ads / Analytics), chargé par public/gtm.js.
+  gtmId: 'GTM-TLCC2JGB',
 
   phone: '05 53 93 95 53',
   phoneHref: '+33553939553',
