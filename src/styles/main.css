@@ -19,5 +19,6 @@
 @import './components/funnel.css';
 @import './components/conversion.css';
 @import './components/blog.css';
+@import './components/consent.css';
 
 @import './motion.css';

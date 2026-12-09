@@ -1,0 +1,157 @@
+/* ==========================================================================
+   Bandeau de consentement aux cookies (src/scripts/modules/consent.js)
+   - carte flottante en bas à gauche sur grand écran, panneau en bas sur mobile
+   - au-dessus de la barre d'action mobile (z-index 40), sans bloquer la page
+   ========================================================================== */
+
+.consent {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 50;
+  padding: 0 var(--gutter) calc(var(--space-4) + env(safe-area-inset-bottom));
+  pointer-events: none;
+  animation: consent-in 320ms var(--ease-out) both;
+}
+
+.consent__inner {
+  position: relative;
+  max-width: 30rem;
+  padding: var(--space-5);
+  color: var(--color-text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  pointer-events: auto;
+}
+
+.consent__skip {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-4);
+  padding: var(--space-1) 0;
+  font: inherit;
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.consent__title {
+  margin: var(--space-4) 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: var(--leading-snug);
+  color: var(--color-heading);
+}
+
+.consent__text {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.consent__text a {
+  color: var(--color-primary);
+}
+
+.consent__prefs {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.consent__prefs[hidden] {
+  display: none;
+}
+
+.consent__option {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  background: var(--surface-alt);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.consent__option input {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.1rem;
+  accent-color: var(--color-primary);
+}
+
+.consent__option strong {
+  display: block;
+  color: var(--color-heading);
+}
+
+.consent__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+.consent__actions[hidden] {
+  display: none;
+}
+
+.consent__actions .btn {
+  flex: 1 1 auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .consent__skip:hover,
+  .consent-link:hover {
+    text-decoration: underline;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .consent {
+    padding: 0;
+  }
+
+  .consent__inner {
+    max-width: none;
+    padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom));
+    border-width: 1px 0 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+}
+
+/* Lien « Gestion des cookies » du pied de page : un bouton qui a l'air d'un lien */
+.consent-link {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+@keyframes consent-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .consent {
+    animation: none;
+  }
+}
+
+/* Même lien au fil d'un texte (mentions légales) */
+p .consent-link {
+  color: var(--color-primary);
+  text-decoration: underline;
+}

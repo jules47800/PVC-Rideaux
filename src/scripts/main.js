@@ -5,6 +5,7 @@
 import '../styles/main.css';
 
 import { initCarousels } from './modules/carousel.js';
+import { initConsent } from './modules/consent.js';
 import { initDropdowns } from './modules/dropdown.js';
 import { initForms } from './modules/forms.js';
 import { initHeader } from './modules/header.js';
@@ -24,3 +25,4 @@ initReveal();
 initCarousels();
 initForms();
 contextualizeQuoteLinks();
+initConsent();
