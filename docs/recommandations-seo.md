@@ -47,7 +47,7 @@ Ce qui freinait le référencement :
 - **Plan du site** généré à chaque déploiement : pages et articles (avec leur date de
   modification), sans les pages `noindex`.
 - **Performance** : HTML statique servi par le CDN de Vercel (articles compris), polices
-  hébergées avec le site et allégées, images WebP, aucun script tiers, cache configuré. C’est un critère de classement
+  hébergées avec le site et allégées, images WebP, un seul script tiers (Google Tag Manager, chargé en asynchrone), cache configuré. C’est un critère de classement
   (Core Web Vitals) et surtout de conversion sur mobile.
 - **Blog administrable** avec vérification SEO intégrée : chaque article reçoit une note sur
   100 et une liste d’actions concrètes (voir § 5).

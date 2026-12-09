@@ -287,8 +287,13 @@ Sans JavaScript, toutes les étapes s'affichent l'une sous l'autre et la demande
   haut de page est dépassé.
 - **Réassurance au plus près des boutons** : « Gratuit · Sans engagement · Réponse sous 24 h ».
 - **Page « Merci »** qui annonce la suite (étude, devis sous 24 h, fabrication et livraison offerte).
-- **Mesure** : chaque demande aboutit sur `/merci/?demande=devis` ou `/merci/?demande=contact`, une URL à
-  déclarer comme objectif de conversion si un outil de statistiques est ajouté (penser alors à la CSP).
+- **Mesure** : chaque demande aboutit sur `/merci/?demande=devis` ou `/merci/?demande=contact`.
+- **Google Tag Manager** (conteneur `gtmId` de `site.config.js`) : chargé sur toutes les pages publiques (pas
+  sur `/admin/`) par `public/gtm.js`, un fichier plutôt qu'un script en ligne, que la CSP refuse. Il pousse
+  l'initialisation `gtm.js` et, sur `/merci/`, l'événement `generate_lead` avec `form_type` (`devis` ou
+  `contact`) : c'est le déclencheur des conversions Google Ads à créer dans GTM. Rien n'est chargé en local.
+  Les domaines Google (Tag Manager, Analytics, Ads) sont autorisés dans la CSP de `vercel.json` ; une balise
+  « HTML personnalisé » dans GTM ne fonctionnera pas (scripts en ligne refusés), utiliser les modèles natifs.
 
 ---
 
@@ -537,14 +542,17 @@ Les changements d'adresse d'articles faits dans l'espace d'édition sont gérés
 - **Performance** : HTML statique servi par le CDN de Vercel, ~3,5 Ko de JS compressé sur les pages courantes,
   images WebP avec `srcset` et chargement différé, polices auto-hébergées limitées au sous-ensemble latin, cache
   long sur les fichiers versionnés.
-- **RGPD** : aucun cookie (hors session de l'espace d'édition), aucun service tiers chargé (pas de Google Fonts
-  ni de carte intégrée) : aucun bandeau de consentement n'est nécessaire. Fonctions exécutées à Paris.
+- **RGPD** : le site lui-même ne pose aucun cookie (hors session de l'espace d'édition) et ne charge ni Google
+  Fonts ni carte intégrée. Seul service tiers : Google Tag Manager (voir [Conversion](#conversion)). Les
+  balises publicitaires et de mesure qu'il déclenche posent des cookies soumis au consentement : un bandeau
+  de consentement (Consent Mode v2) est à mettre en place avant de les activer. Fonctions exécutées à Paris.
 - **Accessibilité** : navigation complète au clavier, lien d'évitement, menu mobile en `<dialog>` natif
   (piège à focus, touche Échap), FAQ en `<details>` natifs, contrastes AA, messages d'erreur reliés aux
   champs, préférences « mouvement réduit » respectées.
-- **En-têtes de sécurité** (`vercel.json`) : CSP stricte (`'self'` uniquement), `X-Content-Type-Options`,
-  `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`. Si un outil tiers est ajouté plus tard
-  (statistiques, chat…), son domaine devra être autorisé dans la `Content-Security-Policy`.
+- **En-têtes de sécurité** (`vercel.json`) : CSP stricte (`'self'` et les seuls domaines Google utiles à Tag
+  Manager, Analytics et Ads ; aucun script en ligne), `X-Content-Type-Options`, `Referrer-Policy`,
+  `X-Frame-Options`, `Permissions-Policy`. Si un autre outil tiers est ajouté (bandeau de consentement, chat…),
+  son domaine devra être autorisé dans la `Content-Security-Policy`.
 
 ---
 
@@ -594,6 +602,8 @@ Contenus repris du site actuel ou à confirmer avant la mise en ligne :
 - [ ] **Boîte e-mail d'envoi** (SMTP) pour les formulaires : celle du nom de domaine, ou un service d'envoi.
 - [ ] **Offre Vercel** : l'offre gratuite (Hobby) est réservée aux projets non commerciaux ; un site
       d'entreprise relève de l'offre Pro.
+- [ ] **Bandeau de consentement** : obligatoire (CNIL) avant d'activer dans Google Tag Manager des balises qui
+      posent des cookies (Google Ads, Analytics) ; brancher le Consent Mode v2 et autoriser son domaine dans la CSP.
 - [ ] **CGV** : lien vers le document Google existant, à remplacer idéalement par une page dédiée.
 - [ ] **Devis instantané / paiement en ligne** : l'ancien site calculait un prix et encaissait via PayPal.
       Le nouveau configurateur envoie une demande de devis ; un prix indicatif pourra s'afficher dans l'aperçu
