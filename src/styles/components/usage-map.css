@@ -1,0 +1,129 @@
+/* ==========================================================================
+   « Où installer des rideaux PVC ? » : vue en coupe d'un bâtiment, repères
+   numérotés posés sur l'image et légende en HTML (texte net et indexable).
+   ========================================================================== */
+
+.usage-map {
+  display: grid;
+  gap: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+}
+
+.usage-map__visual {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+}
+
+.usage-map__visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Repères : positions en % de l'image (la CSP interdit les styles en ligne) */
+.usage-map__pin,
+.usage-map__num {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--white);
+  background: var(--blue-900);
+  border-radius: var(--radius-full);
+}
+
+.usage-map__pin {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  border: 2px solid var(--white);
+  box-shadow: 0 6px 14px -6px rgb(2 27 61 / 0.55);
+  transform: translate(-50%, -50%);
+}
+
+.usage-map__pin:nth-of-type(1) {
+  --x: 12%;
+  --y: 38%;
+}
+.usage-map__pin:nth-of-type(2) {
+  --x: 41%;
+  --y: 25%;
+}
+.usage-map__pin:nth-of-type(3) {
+  --x: 65%;
+  --y: 31%;
+}
+.usage-map__pin:nth-of-type(4) {
+  --x: 63%;
+  --y: 55%;
+}
+.usage-map__pin:nth-of-type(5) {
+  --x: 56%;
+  --y: 67%;
+}
+.usage-map__pin:nth-of-type(6) {
+  --x: 35%;
+  --y: 71%;
+}
+
+/* Petit écran : repères plus petits pour ne pas masquer l'image */
+@media (max-width: 40rem) {
+  .usage-map__pin {
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: 0.75rem;
+  }
+}
+
+.usage-map__legend {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5) clamp(1.5rem, 1rem + 2vw, 2.5rem);
+}
+
+@media (min-width: 40rem) {
+  .usage-map__legend {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 60rem) {
+  .usage-map__legend {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.usage-map__legend li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.usage-map__legend h3 {
+  font-size: var(--text-base);
+}
+
+.usage-map__legend h3 a {
+  color: var(--ink-900);
+  text-decoration: none;
+}
+
+.usage-map__legend p {
+  margin-top: 0.25rem;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .usage-map__legend h3 a:hover {
+    color: var(--blue-700);
+    text-decoration: underline;
+  }
+}

@@ -56,7 +56,8 @@
     <main id="contenu">
       <!-- Hero + aiguillage vers les deux espaces -->
       <section class="home-hero" aria-labelledby="titre-principal">
-        <div class="container home-hero__grid">
+        <!-- Accroche à gauche, grande photo du produit posé à droite (pleine largeur jusqu'au bord) -->
+        <div class="home-hero__stage">
           <div class="home-hero__intro">
             <p class="eyebrow">Fabricant depuis plus de 15 ans</p>
             <h1 id="titre-principal">Rideaux à lanières PVC <span class="text-accent">sur mesure</span></h1>
@@ -64,17 +65,21 @@
               Isolez vos ouvertures sans freiner le passage : rideaux fabriqués à vos dimensions, fixations inox, livrés
               prêts à poser.
             </p>
-            <!-- Bandeau d'arguments fourni par la cliente (chrono, garantie, livraison) -->
-            <img
-              class="hero-proof-banner"
-              src="/assets/photos/arguments-devis-garantie-livraison.webp"
-              srcset="/assets/photos/arguments-devis-garantie-livraison-800.webp 800w, /assets/photos/arguments-devis-garantie-livraison.webp 1264w"
-              sizes="(min-width: 60rem) 40rem, 100vw"
-              width="1264"
-              height="222"
-              alt="Devis instantané, garantie 2 ans, livraison gratuite en France"
-              fetchpriority="high"
-            />
+            <!-- Arguments du bandeau fourni par la cliente (chrono, garantie, livraison), en HTML pour rester net -->
+            <ul class="hero-proofs" role="list">
+              <li>
+                <span class="hero-proofs__icon"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-clock"></use></svg></span>
+                <span><strong>Devis</strong> instantané</span>
+              </li>
+              <li>
+                <span class="hero-proofs__icon"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-shield"></use></svg></span>
+                <span><strong>Garantie</strong> 2 ans</span>
+              </li>
+              <li>
+                <span class="hero-proofs__icon"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-truck"></use></svg></span>
+                <span><strong>Livraison</strong> gratuite en France</span>
+              </li>
+            </ul>
             <div class="hero-contact">
               <a class="hero-mail" href="mailto:{{ site.email }}">
                 <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-mail"></use></svg>
@@ -87,6 +92,20 @@
             </div>
           </div>
 
+          <div class="home-hero__photo">
+            <img
+              src="/assets/photos/hero-rideau-entrepot-1600.webp"
+              srcset="/assets/photos/hero-rideau-entrepot-960.webp 960w, /assets/photos/hero-rideau-entrepot-1600.webp 1600w, /assets/photos/hero-rideau-entrepot.webp 2400w"
+              sizes="(min-width: 60rem) 56vw, 100vw"
+              width="2400"
+              height="1357"
+              alt="Rideau à lanières PVC transparent fermant le passage entre deux zones d’un entrepôt logistique"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+
+        <div class="container home-hero__grid">
           <!-- @include quick-quote.html -->
 
           <div class="space-picker">
@@ -95,14 +114,21 @@
               <a class="space-card" href="/professionnels/">
                 <div class="space-card__media">
                   <img
-                    src="/assets/photos/metiers-isorideaux-1280.webp"
-                    srcset="/assets/photos/metiers-isorideaux-800.webp 800w, /assets/photos/metiers-isorideaux-1280.webp 1280w"
+                    src="/assets/photos/pro-entrepot-rideau.webp"
+                    srcset="/assets/photos/pro-entrepot-rideau-800.webp 800w, /assets/photos/pro-entrepot-rideau.webp 1600w"
                     sizes="(min-width: 80rem) 50vw, 100vw"
-                    width="1280"
-                    height="640"
+                    width="1600"
+                    height="800"
                     alt=""
                     loading="lazy"
                   />
+                  <!-- Accroche de la cliente (auparavant écrite dans l'image) -->
+                  <div class="space-card__tagline">
+                    <p>
+                      Nous travaillons plus <strong>efficacement</strong>, <strong>confortablement</strong> et en toute
+                      <strong>sécurité</strong> grâce aux rideaux PVC fournis par IsoRideaux
+                    </p>
+                  </div>
                 </div>
                 <div class="space-card__body">
                   <span class="space-card__chip">
@@ -128,14 +154,26 @@
               <a class="space-card space-card--particulier" href="/particuliers/">
                 <div class="space-card__media">
                   <img
-                    src="/assets/photos/famille-particuliers-rideaux-pvc.webp"
-                    srcset="/assets/photos/famille-particuliers-rideaux-pvc-800.webp 800w, /assets/photos/famille-particuliers-rideaux-pvc.webp 1600w"
+                    src="/assets/photos/particulier-garage-rideau.webp"
+                    srcset="/assets/photos/particulier-garage-rideau-800.webp 800w, /assets/photos/particulier-garage-rideau.webp 1600w"
                     sizes="(min-width: 80rem) 50vw, 100vw"
                     width="1600"
                     height="800"
                     alt=""
                     loading="lazy"
                   />
+                  <!-- Accroche et arguments de la cliente (auparavant écrits dans l'image) -->
+                  <div class="space-card__tagline">
+                    <p>
+                      Profitez d’un espace plus <strong>confortable</strong>, plus <strong>protégé</strong> et plus
+                      <strong>polyvalent</strong> grâce aux rideaux PVC fournis par IsoRideaux
+                    </p>
+                    <ul class="space-card__perks" role="list">
+                      <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-thermometer"></use></svg>Plus de confort</li>
+                      <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-shield"></use></svg>Plus de protection</li>
+                      <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-layers"></use></svg>Plus de polyvalence</li>
+                    </ul>
+                  </div>
                 </div>
                 <div class="space-card__body">
                   <span class="space-card__chip">
@@ -201,12 +239,12 @@
           </div>
           <div class="media-frame media-frame--portrait" data-reveal>
             <img
-              src="/assets/photos/chambre-froide.webp"
-              srcset="/assets/photos/chambre-froide-800.webp 800w, /assets/photos/chambre-froide.webp 1600w"
+              src="/assets/photos/detail-rail-inox-800.webp"
+              srcset="/assets/photos/detail-rail-inox-800.webp 800w, /assets/photos/detail-rail-inox.webp 1200w"
               sizes="(min-width: 60rem) 40vw, 100vw"
-              width="1600"
-              height="1067"
-              alt="Rideau à lanières PVC transparent installé à l’entrée d’une chambre froide"
+              width="1200"
+              height="1500"
+              alt="Gros plan d’un rideau posé : rail d’accrochage inox, plaques de suspension et lanières PVC qui se chevauchent"
               loading="lazy"
             />
             <span class="media-frame__badge">
@@ -234,7 +272,7 @@
           <div class="grid grid--3" data-reveal-group>
             <article class="product-card" data-reveal>
               <div class="product-card__media">
-                <img src="/assets/photos/entrepot-chariot-800.webp" width="800" height="533" alt="" loading="lazy" />
+                <img src="/assets/photos/quai-chargement-800.webp" width="800" height="531" alt="" loading="lazy" />
               </div>
               <div class="product-card__body">
                 <span class="product-card__tag">Le plus demandé</span>
@@ -245,7 +283,7 @@
             </article>
             <article class="product-card" data-reveal>
               <div class="product-card__media">
-                <img src="/assets/photos/chambre-froide-800.webp" width="800" height="533" alt="" loading="lazy" />
+                <img src="/assets/photos/chambre-froide-porte-800.webp" width="800" height="531" alt="" loading="lazy" />
               </div>
               <div class="product-card__body">
                 <span class="product-card__tag">Froid</span>
@@ -256,7 +294,7 @@
             </article>
             <article class="product-card" data-reveal>
               <div class="product-card__media">
-                <img src="/assets/photos/rideau-soudure-800.webp" width="800" height="533" alt="" loading="lazy" />
+                <img src="/assets/photos/atelier-soudure-800.webp" width="800" height="531" alt="" loading="lazy" />
               </div>
               <div class="product-card__body">
                 <span class="product-card__tag">Sécurité</span>
@@ -266,8 +304,8 @@
               </div>
             </article>
             <article class="product-card" data-reveal>
-              <div class="product-card__media product-card__media--contain">
-                <img src="/assets/produits/lanieres-remplacement.webp" width="800" height="800" alt="" loading="lazy" />
+              <div class="product-card__media">
+                <img src="/assets/produits/lanieres-remplacement-studio-800.webp" width="800" height="531" alt="" loading="lazy" />
               </div>
               <div class="product-card__body">
                 <span class="product-card__tag">Entretien</span>
@@ -277,8 +315,8 @@
               </div>
             </article>
             <article class="product-card" data-reveal>
-              <div class="product-card__media product-card__media--contain">
-                <img src="/assets/produits/rouleaux-rail.webp" width="800" height="800" alt="" loading="lazy" />
+              <div class="product-card__media">
+                <img src="/assets/produits/rouleaux-rail-studio-800.webp" width="800" height="531" alt="" loading="lazy" />
               </div>
               <div class="product-card__body">
                 <span class="product-card__tag">Fournitures</span>
@@ -289,7 +327,7 @@
             </article>
             <article class="product-card" data-reveal>
               <div class="product-card__media">
-                <img src="/assets/photos/ecurie-600.webp" width="600" height="600" alt="" loading="lazy" />
+                <img src="/assets/photos/batiment-agricole-800.webp" width="800" height="531" alt="" loading="lazy" />
               </div>
               <div class="product-card__body">
                 <span class="product-card__tag product-card__tag--amber">Particuliers</span>
@@ -302,24 +340,85 @@
         </div>
       </section>
 
-      <!-- Où installer des rideaux PVC (infographie fournie par la cliente) -->
+      <!-- Où installer des rideaux PVC : vue en coupe sans texte, repères et légende en HTML
+           (reprend l'infographie fournie par la cliente) -->
       <section class="section" aria-labelledby="usages-titre">
         <div class="container">
           <div class="section-head section-head--center">
             <p class="eyebrow">Applications</p>
             <h2 id="usages-titre">Où installer des rideaux PVC&nbsp;?</h2>
-            <p class="lead">De l’isolation extérieure au quai de chargement, un même principe pour chaque zone de votre bâtiment.</p>
+            <p class="lead">
+              Comment utiliser des rideaux PVC dans un espace commercial typique&nbsp;: de l’isolation extérieure au quai de
+              chargement, un même principe pour chaque zone de votre bâtiment.
+            </p>
           </div>
-          <img
-            class="illustration"
-            src="/assets/photos/usages-rideaux-pvc.webp"
-            srcset="/assets/photos/usages-rideaux-pvc-800.webp 800w, /assets/photos/usages-rideaux-pvc.webp 1600w"
-            sizes="(min-width: 79rem) 75rem, 100vw"
-            width="1600"
-            height="815"
-            alt="Schéma d’un espace commercial équipé de rideaux PVC : isolation extérieure, cloisonnement, cabines de soudure, chambres froides, quai de chargement et camion frigorifique"
-            loading="lazy"
-          />
+
+          <figure class="usage-map">
+            <div class="usage-map__visual">
+              <img
+                src="/assets/photos/usages-batiment-isometrie-1200.webp"
+                srcset="/assets/photos/usages-batiment-isometrie-800.webp 800w, /assets/photos/usages-batiment-isometrie-1200.webp 1200w, /assets/photos/usages-batiment-isometrie.webp 2000w"
+                sizes="(min-width: 79rem) 75rem, 100vw"
+                width="2000"
+                height="1131"
+                alt="Vue en coupe d’un bâtiment équipé de rideaux PVC : porte extérieure, cloison intérieure, cabine de soudure, chambres froides, quai de chargement et camion frigorifique"
+                loading="lazy"
+              />
+              <span class="usage-map__pin" aria-hidden="true">1</span>
+              <span class="usage-map__pin" aria-hidden="true">2</span>
+              <span class="usage-map__pin" aria-hidden="true">3</span>
+              <span class="usage-map__pin" aria-hidden="true">4</span>
+              <span class="usage-map__pin" aria-hidden="true">5</span>
+              <span class="usage-map__pin" aria-hidden="true">6</span>
+            </div>
+
+            <figcaption>
+              <ol class="usage-map__legend" role="list">
+                <li>
+                  <span class="usage-map__num" aria-hidden="true">1</span>
+                  <div>
+                    <h3><a href="/professionnels/kit-rideau-lanieres/">Isolation extérieure</a></h3>
+                    <p>Les grandes portes sur l’extérieur gardent la chaleur dedans, même ouvertes.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="usage-map__num" aria-hidden="true">2</span>
+                  <div>
+                    <h3><a href="/professionnels/kit-rideau-lanieres/">Cloisonnement</a></h3>
+                    <p>Deux zones de travail séparées, sans porte à ouvrir pour passer.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="usage-map__num" aria-hidden="true">3</span>
+                  <div>
+                    <h3><a href="/professionnels/rideaux-soudure/">Cabines de soudure</a></h3>
+                    <p>Des lanières teintées qui protègent des flashs, des UV et des projections.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="usage-map__num" aria-hidden="true">4</span>
+                  <div>
+                    <h3><a href="/professionnels/chambre-froide/">Chambres froides</a></h3>
+                    <p>Un PVC polaire qui reste souple par grand froid et limite les entrées d’air chaud.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="usage-map__num" aria-hidden="true">5</span>
+                  <div>
+                    <h3><a href="/professionnels/kit-rideau-lanieres/">Quai de chargement</a></h3>
+                    <p>Transpalettes et chariots passent sans ralentir, la température reste stable.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="usage-map__num" aria-hidden="true">6</span>
+                  <div>
+                    <h3><a href="/professionnels/chambre-froide/">Camion frigorifique</a></h3>
+                    <p>Un rideau à l’arrière de la remorque limite les pertes de froid à chaque ouverture.</p>
+                  </div>
+                </li>
+              </ol>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
