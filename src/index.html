@@ -92,16 +92,164 @@
             </div>
           </div>
 
-          <div class="home-hero__photo">
-            <img
-              src="/assets/photos/hero-rideau-entrepot-1600.webp"
-              srcset="/assets/photos/hero-rideau-entrepot-960.webp 960w, /assets/photos/hero-rideau-entrepot-1600.webp 1600w, /assets/photos/hero-rideau-entrepot.webp 2400w"
-              sizes="(min-width: 60rem) 56vw, 100vw"
-              width="2400"
-              height="1357"
-              alt="Rideau à lanières PVC transparent fermant le passage entre deux zones d’un entrepôt logistique"
-              fetchpriority="high"
-            />
+          <!-- shortcut: carrousel temporaire pour que la cliente choisisse la photo d'accueil ; à remplacer par la seule photo retenue -->
+          <div class="home-hero__photo hero-choice" data-carousel>
+            <ul class="hero-choice__track" role="list" data-carousel-track tabindex="0" aria-label="Photos d’accueil proposées, faire défiler horizontalement">
+              <li class="hero-choice__slide">
+                <img
+                  src="/assets/photos/choix/hero-choix-01-1600.webp"
+                  srcset="/assets/photos/choix/hero-choix-01-960.webp 960w, /assets/photos/choix/hero-choix-01-1600.webp 1600w"
+                  sizes="(min-width: 60rem) 56vw, 100vw"
+                  width="1600"
+                  height="900"
+                  alt="Employé poussant un chariot de fruits et légumes à travers un rideau à lanières PVC transparent"
+                  fetchpriority="high"
+                />
+                <span class="hero-choice__label">Photo 1 / 12</span>
+              </li>
+              <li class="hero-choice__slide">
+                <img
+                  src="/assets/photos/choix/hero-choix-02-1600.webp"
+                  srcset="/assets/photos/choix/hero-choix-02-960.webp 960w, /assets/photos/choix/hero-choix-02-1600.webp 1600w"
+                  sizes="(min-width: 60rem) 56vw, 100vw"
+                  width="1600"
+                  height="900"
+                  alt="Soudeur au travail devant un rideau de soudure à lanières PVC orange"
+                  loading="lazy"
+                />
+                <span class="hero-choice__label">Photo 2 / 12</span>
+              </li>
+              <li class="hero-choice__slide">
+                <img
+                  src="/assets/photos/choix/hero-choix-03-1600.webp"
+                  srcset="/assets/photos/choix/hero-choix-03-960.webp 960w, /assets/photos/choix/hero-choix-03-1600.webp 1600w"
+                  sizes="(min-width: 60rem) 56vw, 100vw"
+                  width="1600"
+                  height="900"
+                  alt="Chef passant un rideau à lanières PVC avec une caisse de légumes frais"
+                  loading="lazy"
+                />
+                <span class="hero-choice__label">Photo 3 / 12</span>
+              </li>
+              <li class="hero-choice__slide">
+                <img
+                  src="/assets/photos/choix/hero-choix-04-1600.webp"
+                  srcset="/assets/photos/choix/hero-choix-04-960.webp 960w, /assets/photos/choix/hero-choix-04-1600.webp 1600w"
+                  sizes="(min-width: 60rem) 56vw, 100vw"
+                  width="1600"
+                  height="900"
+                  alt="Cheval passant la tête à travers un rideau à lanières PVC dans une écurie"
+                  loading="lazy"
+                />
+                <span class="hero-choice__label">Photo 4 / 12</span>
+              </li>
+              <li class="hero-choice__slide">
+                <img
+                  src="/assets/photos/choix/hero-choix-05-1600.webp"
+                  srcset="/assets/photos/choix/hero-choix-05-960.webp 960w, /assets/photos/choix/hero-choix-05-1600.webp 1600w"
+                  sizes="(min-width: 60rem) 56vw, 100vw"
+                  width="1600"
+                  height="900"
+                  alt="Employé en veste rouge sortant d’une chambre froide équipée d’un rideau à lanières PVC"
+                  loading="lazy"
+                />
+                <span class="hero-choice__label">Photo 5 / 12</span>
+              </li>
+              <li class="hero-choice__slide">
+                <img
+                  src="/assets/photos/choix/hero-choix-06-1600.webp"
+                  srcset="/assets/photos/choix/hero-choix-06-960.webp 960w, /assets/photos/choix/hero-choix-06-1600.webp 1600w"
+                  sizes="(min-width: 60rem) 56vw, 100vw"
+                  width="1600"
+                  height="900"
+                  alt="Camion rouge à quai devant un rideau à lanières PVC au coucher du soleil"
+                  loading="lazy"
+                />
+                <span class="hero-choice__label">Photo 6 / 12</span>
+              </li>
+              <li class="hero-choice__slide">
+                <img
+                  src="/assets/photos/choix/hero-choix-07-1600.webp"
+                  srcset="/assets/photos/choix/hero-choix-07-960.webp 960w, /assets/photos/choix/hero-choix-07-1600.webp 1600w"
+                  sizes="(min-width: 60rem) 56vw, 100vw"
+                  width="1600"
+                  height="900"
+                  alt="Jardinière traversant un rideau à lanières PVC dans une serre fleurie"
+                  loading="lazy"
+                />
+                <span class="hero-choice__label">Photo 7 / 12</span>
+              </li>
+              <li class="hero-choice__slide">
+                <img
+                  src="/assets/photos/choix/hero-choix-08-1600.webp"
+                  srcset="/assets/photos/choix/hero-choix-08-960.webp 960w, /assets/photos/choix/hero-choix-08-1600.webp 1600w"
+                  sizes="(min-width: 60rem) 56vw, 100vw"
+                  width="1600"
+                  height="900"
+                  alt="Atelier automobile avec une voiture jaune et un rideau à lanières PVC à l’entrée"
+                  loading="lazy"
+                />
+                <span class="hero-choice__label">Photo 8 / 12</span>
+              </li>
+              <li class="hero-choice__slide">
+                <img
+                  src="/assets/photos/choix/hero-choix-09-1600.webp"
+                  srcset="/assets/photos/choix/hero-choix-09-960.webp 960w, /assets/photos/choix/hero-choix-09-1600.webp 1600w"
+                  sizes="(min-width: 60rem) 56vw, 100vw"
+                  width="1600"
+                  height="900"
+                  alt="Rouleaux de lanières PVC, rail inox et plaques de suspension sur fond jaune"
+                  loading="lazy"
+                />
+                <span class="hero-choice__label">Photo 9 / 12</span>
+              </li>
+              <li class="hero-choice__slide">
+                <img
+                  src="/assets/photos/choix/hero-choix-10-1600.webp"
+                  srcset="/assets/photos/choix/hero-choix-10-960.webp 960w, /assets/photos/choix/hero-choix-10-1600.webp 1600w"
+                  sizes="(min-width: 60rem) 56vw, 100vw"
+                  width="1600"
+                  height="900"
+                  alt="Chat passant un rideau à lanières PVC à l’entrée d’un atelier de menuisier"
+                  loading="lazy"
+                />
+                <span class="hero-choice__label">Photo 10 / 12</span>
+              </li>
+              <li class="hero-choice__slide">
+                <img
+                  src="/assets/photos/choix/hero-choix-11-1600.webp"
+                  srcset="/assets/photos/choix/hero-choix-11-960.webp 960w, /assets/photos/choix/hero-choix-11-1600.webp 1600w"
+                  sizes="(min-width: 60rem) 56vw, 100vw"
+                  width="1600"
+                  height="900"
+                  alt="Chariot élévateur traversant un rideau à lanières PVC à l’entrée d’un entrepôt lumineux"
+                  loading="lazy"
+                />
+                <span class="hero-choice__label">Photo 11 / 12</span>
+              </li>
+              <li class="hero-choice__slide">
+                <img
+                  src="/assets/photos/choix/hero-choix-12-1600.webp"
+                  srcset="/assets/photos/choix/hero-choix-12-960.webp 960w, /assets/photos/choix/hero-choix-12-1600.webp 1600w"
+                  sizes="(min-width: 60rem) 56vw, 100vw"
+                  width="1600"
+                  height="900"
+                  alt="Chien passant un rideau à lanières PVC à l’entrée d’un garage ensoleillé"
+                  loading="lazy"
+                />
+                <span class="hero-choice__label">Photo 12 / 12</span>
+              </li>
+            </ul>
+            <div class="hero-choice__controls" data-carousel-controls hidden>
+              <button class="icon-btn" type="button" data-carousel-prev>
+                <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-arrow-left"></use></svg>
+                <span class="visually-hidden">Photo précédente</span>
+              </button>
+              <button class="icon-btn" type="button" data-carousel-next>
+                <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-arrow-right"></use></svg>
+                <span class="visually-hidden">Photo suivante</span>
+              </button>
+            </div>
           </div>
         </div>
 
