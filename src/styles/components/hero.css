@@ -863,7 +863,7 @@
 
 /*
  * Photos d'ouverture en carrousel (module carousel.js) :
- * une photo par écran, flèches en haut à droite.
+ * une photo par écran, défilement automatique.
  */
 .hero-slider {
   position: relative;
@@ -888,20 +888,4 @@
   position: relative;
   flex: 0 0 100%;
   scroll-snap-align: start;
-}
-
-.hero-slider__controls {
-  position: absolute;
-  top: var(--space-4);
-  right: var(--space-4);
-  display: flex;
-  gap: var(--space-2);
-}
-
-.hero-slider__controls .icon-btn {
-  box-shadow: var(--shadow-md);
-}
-
-.hero-slider__controls .icon-btn:disabled {
-  opacity: 0.45;
 }

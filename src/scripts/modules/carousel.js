@@ -14,6 +14,35 @@ const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 export function initCarousels() {
   document.querySelectorAll('[data-carousel]').forEach(setupCarousel);
+  document.querySelectorAll('[data-carousel-autoplay]').forEach(setupAutoplay);
+}
+
+/**
+ * Défilement automatique, sans boutons (photos d'accueil) :
+ *   <div data-carousel-autoplay="5000"><ul data-carousel-track>…</ul></div>
+ * Désactivé si l'utilisateur réduit les animations ; en pause au survol, au
+ * focus et quand l'onglet est masqué. On peut toujours faire défiler au doigt.
+ */
+function setupAutoplay(root) {
+  const track = root.querySelector('[data-carousel-track]');
+  if (!track || track.children.length < 2 || REDUCED_MOTION.matches) return;
+
+  let paused = false;
+  const setPaused = (value) => () => (paused = value);
+  root.addEventListener('pointerenter', setPaused(true));
+  root.addEventListener('pointerleave', setPaused(false));
+  root.addEventListener('focusin', setPaused(true));
+  root.addEventListener('focusout', setPaused(false));
+
+  setInterval(
+    () => {
+      if (paused || document.hidden) return;
+      const width = track.clientWidth;
+      const next = Math.round(track.scrollLeft / width) + 1;
+      track.scrollTo({ left: next < track.children.length ? next * width : 0, behavior: 'smooth' });
+    },
+    Number(root.dataset.carouselAutoplay) || 5000,
+  );
 }
 
 function setupCarousel(root) {
