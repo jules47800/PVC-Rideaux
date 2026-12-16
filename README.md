@@ -294,6 +294,19 @@ Sans JavaScript, toutes les étapes s'affichent l'une sous l'autre et la demande
   `contact`) : c'est le déclencheur des conversions Google Ads à créer dans GTM. Rien n'est chargé en local.
   Les domaines Google (Tag Manager, Analytics, Ads) sont autorisés dans la CSP de `vercel.json` ; une balise
   « HTML personnalisé » dans GTM ne fonctionnera pas (scripts en ligne refusés), utiliser les modèles natifs.
+- **Suivi des appels**, deux mesures complémentaires :
+  - _appels réels depuis les annonces_ : la balise GTM « Appels depuis le site » (Google Ads, `AW-18625318404`)
+    remplace le numéro affiché par un numéro de transfert Google et compte les appels. Elle charge
+    `www.gstatic.com/wcm/` et `/call-tracking/`, autorisés dans la CSP. Google ne remplace que les liens
+    `tel:` dont le **texte contient le numéro** : ne pas créer de bouton « Appeler » sans lui (le masquer avec
+    `visually-hidden` suffit ; vérifié par `tests/phone-tracking.test.js`). La balise envoie l'identifiant de
+    clic et écrit dans `localStorage` même sans accord : dans GTM, elle doit **exiger `ad_storage`** et se
+    déclencher sur toutes les pages **et** sur `consent_update` ;
+  - _clics sur le numéro, tous visiteurs_ (`src/scripts/modules/phone-tracking.js`) : événement `phone_click`
+    avec `link_location` (`en_tete`, `en_tete_devis`, `menu_mobile`, `barre_mobile`, `contenu`,
+    `pied_de_page`), à relier à GA4 dans GTM. Ne pas en faire une conversion principale Google Ads : un même
+    appel compterait deux fois.
+  - _tester_ : ouvrir le site avec `#google-wcc-debug`, puis « Force » : tous les numéros passent à 99 99…
 - **Consentement aux cookies** (`src/scripts/modules/consent.js`, styles `components/consent.css`) : bandeau
   maison, sans service tiers, relié au Consent Mode v2. `public/gtm.js` refuse tout par défaut avant de charger
   GTM (mode « avancé » : les balises Google n'envoient que des signaux sans cookie, utilisés pour modéliser les

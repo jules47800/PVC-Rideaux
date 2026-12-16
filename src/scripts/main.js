@@ -11,6 +11,7 @@ import { initForms } from './modules/forms.js';
 import { initHeader } from './modules/header.js';
 import { initMobileCta } from './modules/mobile-cta.js';
 import { initMobileMenu } from './modules/mobile-menu.js';
+import { initPhoneTracking } from './modules/phone-tracking.js';
 import { contextualizeQuoteLinks } from './modules/quote-links.js';
 import { initReveal } from './modules/reveal.js';
 
@@ -26,3 +27,4 @@ initCarousels();
 initForms();
 contextualizeQuoteLinks();
 initConsent();
+initPhoneTracking();
