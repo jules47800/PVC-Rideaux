@@ -297,7 +297,8 @@ Sans JavaScript, toutes les étapes s'affichent l'une sous l'autre et la demande
 - **Suivi des appels**, deux mesures complémentaires :
   - _appels réels depuis les annonces_ : la balise GTM « Appels depuis le site » (Google Ads, `AW-18625318404`)
     remplace le numéro affiché par un numéro de transfert Google et compte les appels. Elle charge
-    `www.gstatic.com/wcm/` et `/call-tracking/`, autorisés dans la CSP. Google ne remplace que les liens
+    `www.gstatic.com/wcm/` et `/call-tracking/`, puis demande le numéro à `www.googleadservices.com`, qui redirige
+    vers `www.google.fr` quand le visiteur a consenti : tous sont autorisés dans la CSP. Google ne remplace que les liens
     `tel:` dont le **texte contient le numéro** : ne pas créer de bouton « Appeler » sans lui (le masquer avec
     `visually-hidden` suffit ; vérifié par `tests/phone-tracking.test.js`). La balise envoie l'identifiant de
     clic et écrit dans `localStorage` même sans accord : dans GTM, elle doit **exiger `ad_storage`** et se
