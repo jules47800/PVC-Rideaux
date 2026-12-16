@@ -29,4 +29,10 @@ describe('suivi des appels téléphoniques', () => {
     assert.ok(csp.includes('https://www.gstatic.com/wcm/'));
     assert.ok(csp.includes('https://www.gstatic.com/call-tracking/'));
   });
+
+  it('autorise la demande de numéro, redirigée vers google.fr quand le visiteur a consenti', () => {
+    const csp = read('vercel.json').match(/connect-src [^;]+/)[0];
+    assert.ok(csp.includes('https://www.googleadservices.com'));
+    assert.ok(csp.includes('https://www.google.fr'));
+  });
 });
