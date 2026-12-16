@@ -409,7 +409,9 @@ Adresse : **`/admin/`**. Pensé pour une utilisation sans connaissance technique
    `npm run admin:password -- identifiant`.)
 2. Ajouter dans Vercel (**Settings → Environment Variables**) :
    - `ADMIN_USERS` = `identifiant:empreinte` (plusieurs comptes séparés par des virgules) ;
-   - `ADMIN_SECRET` = la clé de session (32 caractères ou plus).
+   - `ADMIN_SECRET` = la clé de session (32 caractères ou plus) ;
+   - `ADMIN_USERS_2` (facultatif) = comptes ajoutés ensuite, même format : Vercel ne permet pas de relire
+     `ADMIN_USERS` pour la compléter. Un identifiant présent dans les deux prend l'empreinte d'`ADMIN_USERS_2`.
 3. Redéployer. Le mot de passe n'est stocké nulle part, seulement son empreinte (PBKDF2-SHA256).
 
 ### Brancher GitHub (enregistrement des articles)
@@ -490,7 +492,7 @@ espace d'édition (session, protection contre les requêtes d'un autre site, sup
    | -------------------------------------------------- | ----------------------------------------------------- |
    | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Boîte d'envoi des formulaires                         |
    | `MAIL_TO`, `MAIL_FROM`                             | Destinataire des demandes, expéditeur                 |
-   | `ADMIN_USERS`, `ADMIN_SECRET`                      | Comptes de l'espace d'édition                         |
+   | `ADMIN_USERS`, `ADMIN_USERS_2`, `ADMIN_SECRET`     | Comptes de l'espace d'édition                         |
    | `GITHUB_CONTENT_TOKEN`                             | Enregistrement des articles dans le dépôt             |
    | `DATABASE_URL`, `DATABASE_CA_CERT`                 | Base des demandes de devis (VPS, voir plus haut)      |
    | `DEPLOY_HOOK_URL`                                  | Settings → Git → Deploy Hooks (branche de production) |
