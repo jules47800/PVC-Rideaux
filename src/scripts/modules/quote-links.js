@@ -21,7 +21,12 @@ export function contextualizeQuoteLinks() {
     link.setAttribute('href', `${url.pathname}${url.search}${url.hash}`);
   });
 
+  // Lanières, rouleaux, rail : pas de largeur × hauteur de porte à convertir,
+  // le configurateur demande la longueur, le métrage ou les sections.
+  const sizedByOpening = !['lanieres', 'rouleaux', 'rail'].includes(document.body.dataset.product);
+
   document.querySelectorAll('form[action="/devis/"]').forEach((form) => {
+    if (!sizedByOpening) form.querySelector('.cta-quote__fields, .quick-quote__fields')?.remove();
     context.forEach(([name, value]) => {
       if (form.elements.namedItem(name)) return;
       const input = document.createElement('input');

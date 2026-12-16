@@ -181,14 +181,15 @@ function initFunnel(form) {
       });
     });
 
-    // Champs obligatoires seulement dans les étapes actives.
-    form.querySelectorAll('[data-required]').forEach((field) => {
-      field.required = !field.disabled && !field.closest('fieldset:disabled');
-    });
-
     syncChoices('pvc_type', productId ? typesForProduct(productId) : []);
     syncChoices('pvc_format', productId ? formatsFor(productId, value('pvc_type')) : []);
     syncChoices('roll_length', value('pvc_type') === 'soudure' ? ['25'] : ['25', '50']);
+
+    // Champs obligatoires seulement dans les étapes actives. Après syncChoices :
+    // un choix tout juste réactivé (format d'une matière venue de l'URL) doit l'être aussi.
+    form.querySelectorAll('[data-required]').forEach((field) => {
+      field.required = !field.disabled && !field.closest('fieldset:disabled');
+    });
     syncFormatAdvice();
     assignKeys();
   }
@@ -353,10 +354,13 @@ function initFunnel(form) {
     route.forEach((step, index) => {
       const kicker = step.querySelector('[data-step-kicker]');
       if (!kicker) return;
-      kicker.textContent =
+      const stage =
         step === stepByName.contact
-          ? 'Dernière étape'
-          : `Question ${index + 1} sur ${route.length - 1}`;
+          ? 'Vos coordonnées'
+          : step.dataset.group
+            ? 'Configuration'
+            : 'Votre projet';
+      kicker.textContent = `${stage} · étape ${index + 1} sur ${route.length}`;
     });
   }
 
@@ -700,7 +704,11 @@ function initFunnel(form) {
   if (Object.keys(fromUrl).length) {
     // Arrivée depuis un bouton « Devis » ou le mini-formulaire : on va droit au but.
     applyValues(fromUrl);
-    goTo(firstIncompleteStep(), { focus: false });
+    // Rouleaux : la quantité vaut 1 par défaut, l'étape peut donc sembler remplie
+    // (soudure : un seul métrage). On la montre quand même avant les coordonnées.
+    const first = firstIncompleteStep();
+    const skippedRoll = first === stepByName.contact && isInPath(stepByName.roll);
+    goTo(skippedRoll ? stepByName.roll : first, { focus: false });
   } else {
     if (readProgress()) {
       resumeButton.hidden = false;

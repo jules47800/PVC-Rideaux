@@ -13,7 +13,7 @@
 
     <main id="contenu">
       <section class="page-hero" aria-labelledby="titre-principal">
-        <div class="container page-hero__inner page-hero__inner--media">
+        <div class="container page-hero__inner page-hero__inner--media page-hero__inner--media-first">
           <div class="page-hero__content">
             <nav class="breadcrumb" aria-label="Fil d’Ariane">
               <ol itemscope itemtype="https://schema.org/BreadcrumbList">
@@ -33,23 +33,34 @@
             </nav>
             <p class="eyebrow">Kit complet sur mesure</p>
             <h1 id="titre-principal">Kit rideau à lanières PVC</h1>
-            <p class="lead">
-              Réduisez immédiatement vos coûts énergétiques tout en laissant passer piétons et véhicules. Entrepôts,
-              usines, chambres froides : chaque kit est fabriqué à vos dimensions et livré complet, prêt à poser.
-            </p>
-            <ul class="check-list" role="list">
-              <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"></use></svg>Rail, lanières, plaques inox et visserie inclus</li>
-              <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"></use></svg>8 matières, 4 formats de lanières</li>
-              <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"></use></svg>Livraison gratuite, garantie 2 ans</li>
-            </ul>
-            <div class="cluster">
-              <a class="btn btn--primary btn--lg" href="/devis/?produit=kit">
-                Configurer mon kit
+            <p class="lead">Rail inox et lanières prêts à poser, fabriqués à vos dimensions. Livraison offerte en France.</p>
+            <form class="hero-quote" action="/devis/" method="get" aria-label="Demander un devis pour mon kit">
+              <div class="quick-quote__fields">
+                <label class="field">
+                  <span class="field__label">Largeur</span>
+                  <span class="input-unit">
+                    <input class="input" name="largeur" type="number" inputmode="numeric" min="300" max="20000" placeholder="1200" />
+                    <span class="input-unit__suffix" aria-hidden="true">mm</span>
+                  </span>
+                </label>
+                <label class="field">
+                  <span class="field__label">Hauteur</span>
+                  <span class="input-unit">
+                    <input class="input" name="hauteur" type="number" inputmode="numeric" min="300" max="8000" placeholder="2400" />
+                    <span class="input-unit__suffix" aria-hidden="true">mm</span>
+                  </span>
+                </label>
+              </div>
+              <button class="btn btn--primary btn--lg btn--block" type="submit">
+                Demander mon devis gratuit
                 <svg class="icon icon-arrow" aria-hidden="true"><use href="/icons.svg#i-arrow-right"></use></svg>
-              </a>
-              <a class="btn btn--secondary btn--lg" href="/guide-installation/">Voir le guide de pose</a>
-            </div>
+              </button>
+            </form>
             <!-- @include cta-note.html -->
+            <p class="hero-quote__links">
+              <a href="/contact/">Je n’ai pas encore mes mesures : un conseiller peut m’aider</a>
+              <a href="/guide-installation/">Voir le guide de pose</a>
+            </p>
           </div>
           <div class="media-frame">
             <img
@@ -72,6 +83,10 @@
           <div class="section-head">
             <p class="eyebrow">Les avantages</p>
             <h2 id="avantages-titre">Une solution simple, rentable et durable</h2>
+            <p>
+              Réduisez immédiatement vos coûts énergétiques tout en laissant passer piétons et véhicules. Entrepôts,
+              usines, chambres froides : chaque kit est fabriqué à vos dimensions et livré complet, prêt à poser.
+            </p>
           </div>
           <div class="grid grid--3" data-reveal-group>
             <div class="feature" data-reveal>

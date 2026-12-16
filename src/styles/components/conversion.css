@@ -161,7 +161,8 @@
     position: fixed;
     inset: auto 0 0;
     z-index: 40;
-    display: flex;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
     gap: var(--space-2);
     padding: var(--space-3) var(--gutter) calc(var(--space-3) + env(safe-area-inset-bottom));
     background: rgb(255 255 255 / 0.94);
@@ -178,13 +179,9 @@
     transition-duration: 180ms;
   }
 
+  /* Le bouton de devis rétrécit au lieu de déborder (texte agrandi, 320 px) */
   .mobile-cta__quote {
-    flex: 1;
-  }
-
-  /* E-mail : icône seule, pour laisser la place au bouton de devis */
-  .mobile-cta__mail {
-    padding-inline: 0.9rem;
+    min-width: 0;
   }
 }
 
@@ -219,5 +216,47 @@
   .js .mobile-cta:not([data-visible]) {
     opacity: 0;
     pointer-events: none;
+  }
+}
+
+/* — Fiche kit : photo, promesse et devis dès le premier écran mobile — */
+.hero-quote {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 30rem;
+}
+
+.hero-quote__links {
+  display: grid;
+  gap: var(--space-2);
+}
+
+@media (max-width: 59.99rem) {
+  .page-hero__inner--media-first {
+    gap: var(--space-5);
+  }
+
+  .page-hero__inner--media-first .media-frame {
+    order: -1;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 40rem) {
+  .page-hero:has(.page-hero__inner--media-first) {
+    padding-top: var(--space-4);
+  }
+
+  .page-hero__inner--media-first {
+    gap: var(--space-4);
+  }
+
+  .page-hero__inner--media-first .page-hero__content > * + * {
+    margin-top: var(--space-3);
+  }
+
+  /* Le fil d'Ariane reste dans le menu : il ne doit pas repousser le devis */
+  .page-hero__inner--media-first .breadcrumb {
+    display: none;
   }
 }

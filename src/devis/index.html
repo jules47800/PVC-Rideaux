@@ -2,7 +2,7 @@
 <html lang="fr">
   <head>
     <!-- @include head.html -->
-    <title>Devis rideau à lanières PVC gratuit en 2 min | IsoRideaux</title>
+    <title>Devis gratuit rideau à lanières PVC, réponse sous 24 h | IsoRideaux</title>
     <meta
       name="description"
       content="Configurez votre rideau à lanières PVC en quelques questions et recevez un devis gratuit et détaillé sous 24 h. Pros et particuliers, livraison offerte."
@@ -42,9 +42,9 @@
           <section class="funnel-step funnel-step--welcome" data-step="welcome" aria-labelledby="q-welcome">
             <p class="funnel-badge">
               <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-clock"></use></svg>
-              2 minutes chrono
+              Réponse sous {{ site.responseTime }} ouvrées
             </p>
-            <h2 class="funnel-step__title" id="q-welcome" tabindex="-1">Votre rideau sur mesure, chiffré en 2 minutes</h2>
+            <h2 class="funnel-step__title" id="q-welcome" tabindex="-1">Demandez votre devis gratuit</h2>
             <p class="funnel-step__help">
               Répondez à quelques questions rapides : un conseiller vous envoie votre devis détaillé sous
               {{ site.responseTime }}.
@@ -191,6 +191,7 @@
               <button class="chip-btn" type="button" data-preset-width="2400" data-preset-height="2000">Garage 2400 × 2000</button>
               <button class="chip-btn" type="button" data-preset-width="3000" data-preset-height="3000">Quai 3000 × 3000</button>
             </div>
+            <p class="funnel-step__help"><a href="/contact/">Je n’ai pas encore mes mesures : demander conseil</a></p>
             <div class="field funnel-quantity">
               <label class="field__label" for="quantity">Nombre de rideaux identiques</label>
               <div class="stepper">
@@ -285,7 +286,7 @@
               <span class="funnel-step__kicker" data-step-kicker></span>
               <h2 class="funnel-step__title" tabindex="-1">Quelle matière ?</h2>
             </legend>
-            <p class="funnel-step__help">Pas sûr ? Le standard transparent convient à la plupart des usages.</p>
+            <p class="funnel-step__help">Pas sûr ? Choisissez la plus proche : nous validons la matière avec vous avant fabrication.</p>
             <div class="funnel-choices funnel-choices--swatches">
               <label class="choice choice--funnel choice--swatch">
                 <input type="radio" name="pvc_type" value="standard" data-required />
@@ -522,7 +523,7 @@
                 <input class="input" id="company" name="company" type="text" autocomplete="organization" maxlength="120" data-required />
               </div>
               <div class="field">
-                <label class="field__label" for="phone">Téléphone <span class="optional">(pour vous rappeler si besoin)</span></label>
+                <label class="field__label" for="phone">Téléphone <span class="optional">(facultatif, pour vous rappeler si besoin)</span></label>
                 <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" />
               </div>
               <div class="field">
