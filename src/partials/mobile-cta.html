@@ -2,7 +2,8 @@
     <div class="mobile-cta" data-mobile-cta>
       <a class="btn btn--secondary mobile-cta__call" href="tel:{{ site.phoneHref }}">
         <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-phone"></use></svg>
-        <span class="mobile-cta__label">Appeler</span>
+        <!-- Le numéro doit rester dans le texte du lien : le suivi d'appels Google Ads ne remplace que les liens qui l'affichent -->
+        <span class="mobile-cta__label">Appeler<span class="visually-hidden"> le {{ site.phone }}</span></span>
       </a>
       <a class="btn btn--primary mobile-cta__quote" href="/devis/">
         Devis gratuit
