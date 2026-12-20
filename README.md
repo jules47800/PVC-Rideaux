@@ -305,9 +305,16 @@ Sans JavaScript, toutes les étapes s'affichent l'une sous l'autre et la demande
     déclencher sur toutes les pages **et** sur `consent_update` ;
   - _clics sur le numéro, tous visiteurs_ (`src/scripts/modules/phone-tracking.js`) : événement `phone_click`
     avec `link_location` (`en_tete`, `en_tete_devis`, `menu_mobile`, `barre_mobile`, `contenu`,
-    `pied_de_page`), à relier à GA4 dans GTM. Ne pas en faire une conversion principale Google Ads : un même
-    appel compterait deux fois.
+    `pied_de_page`), relié dans GTM à GA4 et à la conversion Google Ads « Clic sur le numéro de téléphone »,
+    rangée dans l'objectif « Contact », **hors** des objectifs du compte : elle s'observe sans piloter les
+    enchères (sinon un même appel compterait deux fois).
   - _tester_ : ouvrir le site avec `#google-wcc-debug`, puis « Force » : tous les numéros passent à 99 99…
+- **Conversions Google Ads** (balise Google, règles d'URL définies dans Google Ads) : « Demande de devis »
+  (`/merci/?demande=devis`) et « Demande de contact » (`/merci/?demande=contact`). **Suivi avancé des
+  conversions** : après un envoi réussi, `forms.js` garde l'e-mail et le téléphone (format international) en
+  `sessionStorage` (`isorideaux-lead`) ; sur `/merci/`, `public/gtm.js` les passe à la balise Google
+  (`gtag('set', 'user_data', …)`) et vide la clé. La balise les hache et ne les envoie qu'avec l'accord
+  « publicité » (`ad_user_data`). Sans JavaScript, la conversion est comptée sans coordonnées.
 - **Consentement aux cookies** (`src/scripts/modules/consent.js`, styles `components/consent.css`) : bandeau
   maison, sans service tiers, relié au Consent Mode v2. `public/gtm.js` refuse tout par défaut avant de charger
   GTM (mode « avancé » : les balises Google n'envoient que des signaux sans cookie, utilisés pour modéliser les

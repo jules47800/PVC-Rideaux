@@ -11,7 +11,10 @@
  *   stockage) est appliqué aussitôt ; le bandeau met ensuite le consentement à jour.
  * - `gtm.start` / `gtm.js` : événement d'initialisation qui déclenche les balises « Toutes les pages ».
  * - Page /merci/ : envoie l'événement `generate_lead` (paramètre `form_type` : devis ou contact),
- *   à utiliser comme déclencheur des conversions Google Ads dans GTM.
+ *   à utiliser comme déclencheur des conversions Google Ads dans GTM. Transmet aussi à la balise
+ *   Google l'e-mail et le téléphone saisis (`user_data`, suivi avancé des conversions), laissés en
+ *   sessionStorage par src/scripts/modules/forms.js : la balise les hache et ne les envoie qu'avec
+ *   l'accord « publicité ».
  * - Rien n'est chargé en local (localhost), pour ne pas fausser les statistiques.
  */
 (function (w, d) {
@@ -54,10 +57,21 @@
     // Stockage indisponible ou valeur illisible : le refus par défaut s'applique.
   }
 
+  var merci = /^\/merci\/?$/.test(w.location.pathname);
+  if (merci) {
+    try {
+      var lead = JSON.parse(w.sessionStorage.getItem('isorideaux-lead'));
+      w.sessionStorage.removeItem('isorideaux-lead');
+      if (lead && lead.email) w.gtag('set', 'user_data', lead);
+    } catch (error) {
+      // Stockage indisponible : la conversion est comptée sans coordonnées.
+    }
+  }
+
   w.gtag('js', new Date());
   w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
 
-  if (/^\/merci\/?$/.test(w.location.pathname)) {
+  if (merci) {
     var demande = new URLSearchParams(w.location.search).get('demande');
     w.dataLayer.push({
       event: 'generate_lead',
