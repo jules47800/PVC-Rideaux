@@ -198,6 +198,24 @@ function reportInvalid(form, field) {
    Envoi
    ------------------------------------------------------------------------- */
 
+/** Clé lue sur /merci/ par public/gtm.js, qui la vide aussitôt. */
+const LEAD_KEY = 'isorideaux-lead';
+
+/**
+ * Coordonnées du demandeur pour le suivi avancé des conversions Google Ads (format `user_data` de la
+ * balise Google : téléphone au format international). La balise les hache et ne les envoie qu'avec
+ * l'accord « publicité » du visiteur.
+ */
+export function leadUserData(form) {
+  const email = form.elements.namedItem('email')?.value.trim();
+  if (!email) return null;
+  const digits = (form.elements.namedItem('phone')?.value ?? '')
+    .replace(/[^\d+]/g, '')
+    .replace(/^00/, '+');
+  const phone = /^0\d{9}$/.test(digits) ? `+33${digits.slice(1)}` : digits;
+  return /^\+\d{8,15}$/.test(phone) ? { email, phone_number: phone } : { email };
+}
+
 async function submitForm(form) {
   const submitButton = form.querySelector('[type="submit"]');
   setBusy(submitButton, true);
@@ -216,6 +234,12 @@ async function submitForm(form) {
     }
 
     form.dispatchEvent(new CustomEvent('form:success'));
+    const lead = leadUserData(form);
+    try {
+      if (lead) sessionStorage.setItem(LEAD_KEY, JSON.stringify(lead));
+    } catch {
+      // Stockage indisponible : la conversion reste comptée, sans coordonnées.
+    }
     window.location.assign(form.dataset.successUrl || '/merci/');
   } catch (error) {
     showAlert(form, error.message);
